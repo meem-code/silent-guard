@@ -2,8 +2,9 @@
 .SYNOPSIS
     Fetches and verifies the third-party engines, publishes the app and builds the Inno Setup installer.
 .DESCRIPTION
-    1. Downloads the official ClamAV Windows x64 ZIP and verifies that clamscan/freshclam/clamd are
-       Authenticode-signed (Valid signature). Unsigned or tampered binaries abort packaging.
+    1. Downloads the official ClamAV Windows x64 ZIP and verifies its SHA-256 against -ClamAvSha256
+       (the digest published for the official release). The ZIP's executables are not Authenticode-signed
+       by upstream; any executable that DOES carry a signature must validate, otherwise packaging aborts.
     2. Downloads the official YARA-X Windows ZIP and verifies its SHA-256 against -YaraSha256
        (take the value from the GitHub release page). Mismatch aborts packaging.
     3. Publishes the app (scripts/publish.ps1) and compiles installer/SilentGuard.iss with ISCC.exe.
@@ -12,14 +13,14 @@
 .EXAMPLE
     ./scripts/package.ps1 -ClamAvZipUrl 'https://www.clamav.net/downloads/production/clamav-1.4.3.win.x64.zip' `
                           -YaraZipUrl 'https://github.com/VirusTotal/yara-x/releases/download/v1.25.0/yara-x-v1.25.0-x86_64-pc-windows-msvc.zip' `
-                          -YaraSha256 '<sha256 from the release page>'
+                          -YaraSha256 '<sha256 from the release page>' -ClamAvSha256 '<sha256 from the release page>'
 #>
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)] [string]$ClamAvZipUrl,
     [Parameter(Mandatory)] [string]$YaraZipUrl,
     [Parameter(Mandatory)] [ValidatePattern('^[0-9a-fA-F]{64}$')] [string]$YaraSha256,
-    [string]$ClamAvSha256
+    [Parameter(Mandatory)] [ValidatePattern('^[0-9a-fA-F]{64}$')] [string]$ClamAvSha256
 )
 
 $ErrorActionPreference = 'Stop'
@@ -51,8 +52,11 @@ try {
     if (-not $bin) { throw 'clamscan.exe not found in the ClamAV archive.' }
     foreach ($exe in 'clamscan.exe', 'freshclam.exe', 'clamd.exe') {
         $sig = Get-AuthenticodeSignature (Join-Path $bin.DirectoryName $exe)
-        if ($sig.Status -ne 'Valid') { throw "$exe Authenticode signature is not valid ($($sig.Status)). Aborting." }
-        Write-Host "$exe signed by: $($sig.SignerCertificate.Subject)" -ForegroundColor DarkGray
+        switch ($sig.Status) {
+            'Valid' { Write-Host "$exe signed by: $($sig.SignerCertificate.Subject)" -ForegroundColor DarkGray }
+            'NotSigned' { Write-Host "$exe is not Authenticode-signed upstream; integrity verified by the release SHA-256." -ForegroundColor DarkYellow }
+            default { throw "$exe has an INVALID signature ($($sig.Status)). Aborting." }
+        }
     }
     $clamTarget = Join-Path $engines 'clamav'
     Get-ChildItem $clamTarget -Exclude README.md -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force

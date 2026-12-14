@@ -20,9 +20,9 @@ jobs:
       run:
         shell: pwsh
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
 
@@ -48,18 +48,16 @@ jobs:
           $clam = gh release view --repo Cisco-Talos/clamav --json tagName,assets | ConvertFrom-Json
           $clamZip = $clam.assets | Where-Object { $_.name -match '\.win\.x64\.zip$' } | Select-Object -First 1
           $yara = gh release view --repo VirusTotal/yara-x --json tagName,assets | ConvertFrom-Json
-          $yaraZip = $yara.assets | Where-Object { $_.name -match 'windows-msvc\.zip$' } | Select-Object -First 1
+          $yaraZip = $yara.assets | Where-Object { $_.name -match '^yara-x-v[\d.]+-x86_64-pc-windows-msvc\.zip$' } | Select-Object -First 1
           if (-not $clamZip -or -not $yaraZip) { throw 'Could not resolve engine release assets.' }
+          # SHA-256 digests published by GitHub for the official upstream release assets.
+          $clamSha = ($clamZip.digest -replace '^sha256:', '')
           $yaraSha = ($yaraZip.digest -replace '^sha256:', '')
-          if ($yaraSha -notmatch '^[0-9a-f]{64}$') {
-            # Fallback: compute from the downloaded asset (still verified again by package.ps1).
-            $tmp = Join-Path $env:RUNNER_TEMP $yaraZip.name
-            Invoke-WebRequest $yaraZip.url -OutFile $tmp
-            $yaraSha = (Get-FileHash -Algorithm SHA256 $tmp).Hash
-          }
-          "ClamAV $($clam.tagName): $($clamZip.url)"
+          if ($clamSha -notmatch '^[0-9a-f]{64}$' -or $yaraSha -notmatch '^[0-9a-f]{64}$') { throw 'Release digests unavailable; refusing to package unverified engines.' }
+          "ClamAV $($clam.tagName): $($clamZip.url) sha256=$clamSha"
           "YARA-X $($yara.tagName): $($yaraZip.url) sha256=$yaraSha"
           "clam_url=$($clamZip.url)" >> $env:GITHUB_OUTPUT
+          "clam_sha=$clamSha" >> $env:GITHUB_OUTPUT
           "yara_url=$($yaraZip.url)" >> $env:GITHUB_OUTPUT
           "yara_sha=$yaraSha" >> $env:GITHUB_OUTPUT
 
@@ -72,6 +70,7 @@ jobs:
           -ClamAvZipUrl '${{ steps.engines.outputs.clam_url }}'
           -YaraZipUrl '${{ steps.engines.outputs.yara_url }}'
           -YaraSha256 '${{ steps.engines.outputs.yara_sha }}'
+          -ClamAvSha256 '${{ steps.engines.outputs.clam_sha }}'
 
       - name: Tests on Windows with the packaged engines
         run: |

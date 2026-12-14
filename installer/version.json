@@ -5,7 +5,7 @@
   "targets": ["Windows 10 x64 (1809+)", "Windows 11 x64"],
   "runtime": ".NET 10 (self-contained in installer)",
   "engines": {
-    "clamav": "bundled by scripts/package.ps1 (Authenticode-verified official build)",
+    "clamav": "bundled by scripts/package.ps1 (SHA-256 verified against the official release digest)",
     "yara-x": "bundled by scripts/package.ps1 (SHA-256-verified official release)"
   }
 }
