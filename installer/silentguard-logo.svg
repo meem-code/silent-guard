@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>SILENT GUARD</title>
+  <defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16345F"/>
+      <stop offset="1" stop-color="#071428"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2BC48A"/>
+      <stop offset="1" stop-color="#147A52"/>
+    </linearGradient>
+  </defs>
+  <!-- outer shield -->
+  <path d="M128 14 L222 46 L222 118 C222 178 182 222 128 244 C74 222 34 178 34 118 L34 46 Z"
+        fill="url(#navy)" stroke="url(#green)" stroke-width="12" stroke-linejoin="round"/>
+  <!-- inner shield -->
+  <path d="M128 44 L196 67 L196 120 C196 164 167 196 128 213 C89 196 60 164 60 120 L60 67 Z"
+        fill="none" stroke="#2BC48A" stroke-opacity="0.35" stroke-width="4" stroke-linejoin="round"/>
+  <!-- check mark -->
+  <path d="M86 128 L116 158 L172 100" fill="none" stroke="#2BC48A" stroke-width="18"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

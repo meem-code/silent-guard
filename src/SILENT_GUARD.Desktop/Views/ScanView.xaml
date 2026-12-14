@@ -1,0 +1,92 @@
+<UserControl x:Class="SilentGuard.Desktop.Views.ScanView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="{DynamicResource Nav.Scan}" Style="{StaticResource TitleText}" />
+
+        <WrapPanel DockPanel.Dock="Top">
+            <Button Style="{StaticResource ScanTile}" Command="{Binding QuickScanCommand}">
+                <StackPanel>
+                    <TextBlock Text="&#xE945;" FontFamily="{StaticResource IconFont}" FontSize="26" HorizontalAlignment="Center" Foreground="{StaticResource GreenLightBrush}" />
+                    <TextBlock Text="{DynamicResource Scan.Quick}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                    <TextBlock Text="{DynamicResource Scan.QuickDesc}" Style="{StaticResource MutedText}" HorizontalAlignment="Center" TextAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource ScanTile}" Command="{Binding FullScanCommand}">
+                <StackPanel>
+                    <TextBlock Text="&#xEDA2;" FontFamily="{StaticResource IconFont}" FontSize="26" HorizontalAlignment="Center" Foreground="{StaticResource GreenLightBrush}" />
+                    <TextBlock Text="{DynamicResource Scan.Full}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                    <TextBlock Text="{DynamicResource Scan.FullDesc}" Style="{StaticResource MutedText}" HorizontalAlignment="Center" TextAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource ScanTile}" Command="{Binding FolderScanCommand}">
+                <StackPanel>
+                    <TextBlock Text="&#xE8B7;" FontFamily="{StaticResource IconFont}" FontSize="26" HorizontalAlignment="Center" Foreground="{StaticResource GreenLightBrush}" />
+                    <TextBlock Text="{DynamicResource Scan.Folder}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                    <TextBlock Text="{DynamicResource Scan.FolderDesc}" Style="{StaticResource MutedText}" HorizontalAlignment="Center" TextAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource ScanTile}" Command="{Binding FileScanCommand}">
+                <StackPanel>
+                    <TextBlock Text="&#xE8A5;" FontFamily="{StaticResource IconFont}" FontSize="26" HorizontalAlignment="Center" Foreground="{StaticResource GreenLightBrush}" />
+                    <TextBlock Text="{DynamicResource Scan.File}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                    <TextBlock Text="{DynamicResource Scan.FileDesc}" Style="{StaticResource MutedText}" HorizontalAlignment="Center" TextAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource ScanTile}" Command="{Binding UsbScanCommand}">
+                <StackPanel>
+                    <TextBlock Text="&#xE88E;" FontFamily="{StaticResource IconFont}" FontSize="26" HorizontalAlignment="Center" Foreground="{StaticResource GreenLightBrush}" />
+                    <TextBlock Text="{DynamicResource Scan.Usb}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                    <TextBlock Text="{DynamicResource Scan.UsbDesc}" Style="{StaticResource MutedText}" HorizontalAlignment="Center" TextAlignment="Center" />
+                </StackPanel>
+            </Button>
+        </WrapPanel>
+
+        <Border DockPanel.Dock="Top" Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="{Binding StatusText}" FontSize="14" />
+                <ProgressBar Value="{Binding Progress}" IsIndeterminate="{Binding IsIndeterminate}" Margin="0,10"
+                             Visibility="{Binding IsScanning, Converter={StaticResource BoolToVis}}" />
+                <Grid Visibility="{Binding IsScanning, Converter={StaticResource BoolToVis}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource MutedText}"><Run Text="{DynamicResource Scan.Processed}" /><Run Text=": " /><Run Text="{Binding ProcessedText, Mode=OneWay}" /></TextBlock>
+                        <TextBlock Style="{StaticResource MutedText}"><Run Text="{DynamicResource Scan.Elapsed}" /><Run Text=": " /><Run Text="{Binding ElapsedText, Mode=OneWay}" /></TextBlock>
+                        <TextBlock Style="{StaticResource MutedText}" Text="{DynamicResource Scan.CurrentFile}" />
+                        <TextBlock Text="{Binding CurrentFile}" FontSize="11" FlowDirection="LeftToRight" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="{Binding PauseResumeText}" Command="{Binding PauseResumeCommand}" Style="{StaticResource SecondaryButton}" />
+                        <Button Content="{DynamicResource Scan.Stop}" Command="{Binding StopCommand}" Style="{StaticResource DangerButton}" />
+                    </StackPanel>
+                </Grid>
+                <TextBlock Text="{DynamicResource Scan.ArchiveNote}" Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+            </StackPanel>
+        </Border>
+
+        <DockPanel DockPanel.Dock="Top" Margin="6,8,6,4">
+            <Button DockPanel.Dock="Right" Content="{DynamicResource Scan.QuarantineSelected}" Command="{Binding QuarantineSelectedCommand}"
+                    CommandParameter="{Binding SelectedItems, ElementName=FindingsGrid}" Style="{StaticResource DangerButton}" />
+            <TextBlock Text="{DynamicResource Scan.Findings}" Style="{StaticResource SectionText}" VerticalAlignment="Center" />
+        </DockPanel>
+
+        <DataGrid x:Name="FindingsGrid" ItemsSource="{Binding Findings}" Margin="6">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="{StaticResource Col.Verdict}" Width="90">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Verdict, Converter={StaticResource EnumText}}" Foreground="{Binding Verdict, Converter={StaticResource VerdictBrush}}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="{StaticResource Col.Threat}" Binding="{Binding ThreatName}" Width="200" />
+                <DataGridTextColumn Header="{StaticResource Col.Engine}" Binding="{Binding DetectedBy}" Width="80" />
+                <DataGridTextColumn Header="{StaticResource Col.Path}" Binding="{Binding Path}" Width="*" />
+                <DataGridTextColumn Header="{StaticResource Col.Details}" Binding="{Binding Details}" Width="220" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

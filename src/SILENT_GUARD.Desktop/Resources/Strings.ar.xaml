@@ -1,0 +1,138 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <sys:String x:Key="App.Title">SILENT GUARD</sys:String>
+    <sys:String x:Key="App.Subtitle">مكافحة الفيروسات</sys:String>
+
+    <sys:String x:Key="Nav.Dashboard">لوحة التحكم</sys:String>
+    <sys:String x:Key="Nav.Scan">الفحص</sys:String>
+    <sys:String x:Key="Nav.Protection">الحماية الفورية</sys:String>
+    <sys:String x:Key="Nav.Quarantine">الحجر الصحي</sys:String>
+    <sys:String x:Key="Nav.Threats">قاعدة التهديدات</sys:String>
+    <sys:String x:Key="Nav.Updates">التحديثات</sys:String>
+    <sys:String x:Key="Nav.Reports">التقارير</sys:String>
+    <sys:String x:Key="Nav.Settings">الإعدادات</sys:String>
+
+    <sys:String x:Key="Dash.Protected">جهازك محمي</sys:String>
+    <sys:String x:Key="Dash.AtRisk">يتطلب انتباهك</sys:String>
+    <sys:String x:Key="Dash.ProtectionStatus">حالة الحماية</sys:String>
+    <sys:String x:Key="Dash.EngineStatus">محركات الفحص</sys:String>
+    <sys:String x:Key="Dash.LastUpdate">آخر تحديث للقواعد</sys:String>
+    <sys:String x:Key="Dash.LastScan">آخر عملية فحص</sys:String>
+    <sys:String x:Key="Dash.Threats">تهديدات تحتاج إجراء</sys:String>
+    <sys:String x:Key="Dash.RealTime">المراقبة المباشرة</sys:String>
+    <sys:String x:Key="Dash.Behavior">مراقبة السلوك</sys:String>
+    <sys:String x:Key="Dash.Resources">استهلاك موارد البرنامج</sys:String>
+    <sys:String x:Key="Dash.Cpu">المعالج</sys:String>
+    <sys:String x:Key="Dash.Ram">الذاكرة</sys:String>
+    <sys:String x:Key="Dash.QuickScan">فحص سريع الآن</sys:String>
+    <sys:String x:Key="Dash.UpdateNow">تحديث القواعد</sys:String>
+
+    <sys:String x:Key="Scan.Quick">فحص سريع</sys:String>
+    <sys:String x:Key="Scan.QuickDesc">المواقع الأكثر عرضة للإصابة</sys:String>
+    <sys:String x:Key="Scan.Full">فحص شامل</sys:String>
+    <sys:String x:Key="Scan.FullDesc">جميع الأقراص الثابتة</sys:String>
+    <sys:String x:Key="Scan.Folder">فحص مجلد</sys:String>
+    <sys:String x:Key="Scan.FolderDesc">اختر مجلداً محدداً</sys:String>
+    <sys:String x:Key="Scan.File">فحص ملف</sys:String>
+    <sys:String x:Key="Scan.FileDesc">اختر ملفاً أو أكثر</sys:String>
+    <sys:String x:Key="Scan.Usb">فحص قرص USB</sys:String>
+    <sys:String x:Key="Scan.UsbDesc">الأقراص القابلة للإزالة</sys:String>
+    <sys:String x:Key="Scan.Pause">إيقاف مؤقت</sys:String>
+    <sys:String x:Key="Scan.Resume">استئناف</sys:String>
+    <sys:String x:Key="Scan.Stop">إيقاف الفحص</sys:String>
+    <sys:String x:Key="Scan.CurrentFile">الملف الجاري فحصه</sys:String>
+    <sys:String x:Key="Scan.Elapsed">الوقت المستغرق</sys:String>
+    <sys:String x:Key="Scan.Processed">الملفات المفحوصة</sys:String>
+    <sys:String x:Key="Scan.Findings">النتائج التي تحتاج مراجعة</sys:String>
+    <sys:String x:Key="Scan.QuarantineSelected">عزل المحدد</sys:String>
+    <sys:String x:Key="Scan.ArchiveNote">تُفحص الملفات المضغوطة ضمن حدود آمنة (الحجم، العمق، عدد الملفات). ما يتجاوز الحدود يُصنَّف "غير محسوم".</sys:String>
+
+    <sys:String x:Key="Col.Path">المسار</sys:String>
+    <sys:String x:Key="Col.Verdict">الحالة</sys:String>
+    <sys:String x:Key="Col.Threat">التهديد</sys:String>
+    <sys:String x:Key="Col.Engine">المحرك</sys:String>
+    <sys:String x:Key="Col.Severity">الخطورة</sys:String>
+    <sys:String x:Key="Col.Details">التفاصيل</sys:String>
+    <sys:String x:Key="Col.Date">التاريخ</sys:String>
+    <sys:String x:Key="Col.Size">الحجم</sys:String>
+    <sys:String x:Key="Col.Status">المعالجة</sys:String>
+    <sys:String x:Key="Col.Kind">النوع</sys:String>
+    <sys:String x:Key="Col.Files">الملفات</sys:String>
+    <sys:String x:Key="Col.Threats">تهديدات</sys:String>
+    <sys:String x:Key="Col.Suspicious">مشبوه</sys:String>
+    <sys:String x:Key="Col.Component">المكوّن</sys:String>
+    <sys:String x:Key="Col.Version">الإصدار</sys:String>
+    <sys:String x:Key="Col.Message">الرسالة</sys:String>
+    <sys:String x:Key="Col.Indicators">المؤشرات</sys:String>
+
+    <sys:String x:Key="Protection.Enabled">تفعيل الحماية الفورية</sys:String>
+    <sys:String x:Key="Protection.Note">الإصدار الحالي يراقب الملفات الجديدة والمعدّلة عبر FileSystemWatcher ويفحصها بعد اكتمال كتابتها. هذه ليست حماية على مستوى النواة ولا تمنع تشغيل الملف قبل فحصه.</sys:String>
+    <sys:String x:Key="Protection.Queue">في الانتظار</sys:String>
+    <sys:String x:Key="Protection.Scanned">تم فحصها</sys:String>
+    <sys:String x:Key="Protection.Events">أحداث مستلمة</sys:String>
+    <sys:String x:Key="Protection.Coalesced">مكررات مُدمجة</sys:String>
+    <sys:String x:Key="Protection.Errors">أخطاء وصول</sys:String>
+    <sys:String x:Key="Protection.Folders">المجلدات المراقبة</sys:String>
+    <sys:String x:Key="Protection.Events.Title">أحداث الحماية</sys:String>
+    <sys:String x:Key="Protection.Alerts">تنبيهات السلوك</sys:String>
+    <sys:String x:Key="Protection.Etw">مراقبة ETW</sys:String>
+
+    <sys:String x:Key="Quarantine.Restore">استعادة</sys:String>
+    <sys:String x:Key="Quarantine.Delete">حذف نهائي</sys:String>
+    <sys:String x:Key="Quarantine.Verify">التحقق من السلامة</sys:String>
+    <sys:String x:Key="Quarantine.Note">الملفات المعزولة مشفّرة (AES-256-GCM) داخل مجلد محمي ولا يمكن تشغيلها. تتطلب الاستعادة والحذف تأكيدك.</sys:String>
+
+    <sys:String x:Key="Threats.QuarantineSelected">عزل المحدد</sys:String>
+    <sys:String x:Key="Threats.Refresh">تحديث القائمة</sys:String>
+
+    <sys:String x:Key="Updates.UpdateNow">التحقق من التحديثات الآن</sys:String>
+    <sys:String x:Key="Updates.History">سجل التحديثات</sys:String>
+    <sys:String x:Key="Updates.Note">تُحدَّث تواقيع ClamAV عبر أداة freshclam الرسمية (تتحقق من التوقيع الرقمي وتختبر القواعد قبل اعتمادها). تُقبل حزم قواعد YARA فقط إذا كانت موقّعة بالمفتاح المثبّت في الإعدادات، ولا يُنزَّل أي ملف تنفيذي.</sys:String>
+
+    <sys:String x:Key="Reports.Sessions">جلسات الفحص</sys:String>
+    <sys:String x:Key="Reports.ExportCsv">تصدير CSV</sys:String>
+    <sys:String x:Key="Reports.ExportPdf">تصدير PDF</sys:String>
+    <sys:String x:Key="Reports.Audit">سجل العمليات</sys:String>
+
+    <sys:String x:Key="Settings.General">عام</sys:String>
+    <sys:String x:Key="Settings.StartWithWindows">بدء البرنامج مع Windows</sys:String>
+    <sys:String x:Key="Settings.Language">اللغة</sys:String>
+    <sys:String x:Key="Settings.Notifications">إظهار الإشعارات</sys:String>
+    <sys:String x:Key="Settings.NotifyClean">إشعار عند انتهاء فحص نظيف</sys:String>
+    <sys:String x:Key="Settings.Resources">استهلاك الموارد</sys:String>
+    <sys:String x:Key="Settings.Backoff">إيقاف الفحص مؤقتاً عندما يتجاوز استخدام المعالج (%)</sys:String>
+    <sys:String x:Key="Settings.Schedule">جدولة الفحص</sys:String>
+    <sys:String x:Key="Settings.ScheduleEnabled">تفعيل الفحص المجدول</sys:String>
+    <sys:String x:Key="Settings.ScheduleTime">الوقت (HH:mm)</sys:String>
+    <sys:String x:Key="Settings.Exclusions">الاستثناءات</sys:String>
+    <sys:String x:Key="Settings.ExcludedFolders">مجلدات مستثناة (سطر لكل مجلد)</sys:String>
+    <sys:String x:Key="Settings.ExcludedExtensions">امتدادات مستثناة (مفصولة بفواصل)</sys:String>
+    <sys:String x:Key="Settings.ExcludedHashes">بصمات SHA-256 مستثناة (سطر لكل بصمة)</sys:String>
+    <sys:String x:Key="Settings.Monitoring">المراقبة</sys:String>
+    <sys:String x:Key="Settings.RealTime">تشغيل الحماية الفورية</sys:String>
+    <sys:String x:Key="Settings.Behavior">تشغيل مراقبة السلوك</sys:String>
+    <sys:String x:Key="Settings.Etw">استخدام ETW (يتطلب صلاحيات المسؤول)</sys:String>
+    <sys:String x:Key="Settings.MonitoredFolders">مجلدات المراقبة (فارغ = مجلدات المستخدم الافتراضية)</sys:String>
+    <sys:String x:Key="Settings.Updates">التحديث</sys:String>
+    <sys:String x:Key="Settings.AutoUpdate">تحديث تلقائي</sys:String>
+    <sys:String x:Key="Settings.UpdateInterval">كل (ساعات)</sys:String>
+    <sys:String x:Key="Settings.YaraUrl">رابط قواعد YARA (HTTPS)</sys:String>
+    <sys:String x:Key="Settings.YaraKey">المفتاح العام للتحقق (Base64)</sys:String>
+    <sys:String x:Key="Settings.Engine">محرك الفحص</sys:String>
+    <sys:String x:Key="Settings.UseClamd">محرك مقيم (أسرع، لكنه يستهلك نحو 1 GB من الذاكرة)</sys:String>
+    <sys:String x:Key="Settings.Yara">تفعيل YARA-X</sys:String>
+    <sys:String x:Key="Settings.Archives">فحص الملفات المضغوطة</sys:String>
+    <sys:String x:Key="Settings.MaxFileSize">الحد الأقصى لحجم الملف (MB)</sys:String>
+    <sys:String x:Key="Settings.Timeout">مهلة الفحص (ثوانٍ)</sys:String>
+    <sys:String x:Key="Settings.Privacy">الخصوصية</sys:String>
+    <sys:String x:Key="Settings.Cloud">السماح بمشاركة البصمات (SHA-256 فقط) مع خدمة سحابية — معطّل افتراضياً ولا تُرفع الملفات أبداً</sys:String>
+    <sys:String x:Key="Settings.CleanInReports">تسجيل الملفات النظيفة في التقارير</sys:String>
+    <sys:String x:Key="Settings.Save">حفظ الإعدادات</sys:String>
+
+    <sys:String x:Key="Level.Low">منخفض (الأخف)</sys:String>
+    <sys:String x:Key="Level.Balanced">متوازن</sys:String>
+    <sys:String x:Key="Level.High">مرتفع (الأسرع)</sys:String>
+
+    <sys:String x:Key="Common.Browse">استعراض…</sys:String>
+</ResourceDictionary>

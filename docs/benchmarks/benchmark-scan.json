@@ -1,0 +1,20 @@
+{
+  "machine": "vm",
+  "os": "Unix 6.18.44.1607",
+  "cpus": 2,
+  "at": "2026-12-14T19:16:32.0581796+03:00",
+  "data": {
+    "files": 400,
+    "engines": [
+      "ClamAV",
+      "YARA-X"
+    ],
+    "coldSeconds": 0.2171948,
+    "coldFilesPerSecond": 1841.6647175715073,
+    "warmSeconds": 0.0702005,
+    "warmFilesPerSecond": 5697.965114208589,
+    "cachedOnSecondRun": 400,
+    "managedMemoryDeltaMb": 0.1644287109375,
+    "note": "Signature DB here is the 1-signature test DB; with official DBs clamscan start-up adds ~10-30 s per batch unless clamd mode is used."
+  }
+}

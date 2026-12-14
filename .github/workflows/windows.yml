@@ -1,0 +1,102 @@
+name: Windows build, test, package
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      DOTNET_NOLOGO: 1
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      GH_TOKEN: ${{ github.token }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Environment report
+        run: |
+          [Environment]::OSVersion
+          dotnet --info | Select-Object -First 20
+          $PSVersionTable.PSVersion
+
+      # The EICAR *test* file is written to this folder by the tests. Defender stays ON;
+      # only this CI temp folder is excluded so the runner does not delete test fixtures mid-test.
+      - name: Test temp folder (Defender exclusion for CI fixtures only)
+        run: |
+          $t = Join-Path $env:RUNNER_TEMP 'sgtest'
+          New-Item -ItemType Directory -Force $t | Out-Null
+          try { Add-MpPreference -ExclusionPath $t -ErrorAction Stop; "exclusion added" } catch { "Defender exclusion not applied: $_" }
+          "TMP=$t" >> $env:GITHUB_ENV
+          "TEMP=$t" >> $env:GITHUB_ENV
+
+      - name: Resolve official engine releases
+        id: engines
+        run: |
+          $clam = gh release view --repo Cisco-Talos/clamav --json tagName,assets | ConvertFrom-Json
+          $clamZip = $clam.assets | Where-Object { $_.name -match '\.win\.x64\.zip$' } | Select-Object -First 1
+          $yara = gh release view --repo VirusTotal/yara-x --json tagName,assets | ConvertFrom-Json
+          $yaraZip = $yara.assets | Where-Object { $_.name -match 'windows-msvc\.zip$' } | Select-Object -First 1
+          if (-not $clamZip -or -not $yaraZip) { throw 'Could not resolve engine release assets.' }
+          $yaraSha = ($yaraZip.digest -replace '^sha256:', '')
+          if ($yaraSha -notmatch '^[0-9a-f]{64}$') {
+            # Fallback: compute from the downloaded asset (still verified again by package.ps1).
+            $tmp = Join-Path $env:RUNNER_TEMP $yaraZip.name
+            Invoke-WebRequest $yaraZip.url -OutFile $tmp
+            $yaraSha = (Get-FileHash -Algorithm SHA256 $tmp).Hash
+          }
+          "ClamAV $($clam.tagName): $($clamZip.url)"
+          "YARA-X $($yara.tagName): $($yaraZip.url) sha256=$yaraSha"
+          "clam_url=$($clamZip.url)" >> $env:GITHUB_OUTPUT
+          "yara_url=$($yaraZip.url)" >> $env:GITHUB_OUTPUT
+          "yara_sha=$yaraSha" >> $env:GITHUB_OUTPUT
+
+      - name: Build (warnings as errors)
+        run: ./scripts/build.ps1
+
+      - name: Package engines + installer (verifies Authenticode / SHA-256)
+        run: >
+          ./scripts/package.ps1
+          -ClamAvZipUrl '${{ steps.engines.outputs.clam_url }}'
+          -YaraZipUrl '${{ steps.engines.outputs.yara_url }}'
+          -YaraSha256 '${{ steps.engines.outputs.yara_sha }}'
+
+      - name: Tests on Windows with the packaged engines
+        run: |
+          $e = Join-Path $PWD 'engines'
+          $env:SG_CLAMSCAN  = Join-Path $e 'clamav\clamscan.exe'
+          $env:SG_CLAMD     = Join-Path $e 'clamav\clamd.exe'
+          $env:SG_FRESHCLAM = Join-Path $e 'clamav\freshclam.exe'
+          $env:SG_YR        = Join-Path $e 'yara-x\yr.exe'
+          ./scripts/test.ps1
+
+      - name: Installer smoke test (silent install, launch, measure, uninstall)
+        run: ./scripts/smoke-test.ps1 -Installer (Get-ChildItem installer/Output/*.exe | Select-Object -First 1).FullName -OutDir smoke
+
+      - name: Upload installer
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SilentGuard-Setup
+          path: installer/Output/*.exe
+
+      - name: Upload test results and smoke report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            TestResults/**
+            smoke/**

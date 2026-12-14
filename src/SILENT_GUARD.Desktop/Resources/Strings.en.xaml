@@ -1,0 +1,139 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <!-- English UI (preview). Service-level status messages are currently Arabic only. -->
+    <sys:String x:Key="App.Title">SILENT GUARD</sys:String>
+    <sys:String x:Key="App.Subtitle">Antivirus</sys:String>
+
+    <sys:String x:Key="Nav.Dashboard">Dashboard</sys:String>
+    <sys:String x:Key="Nav.Scan">Scan</sys:String>
+    <sys:String x:Key="Nav.Protection">Real-time protection</sys:String>
+    <sys:String x:Key="Nav.Quarantine">Quarantine</sys:String>
+    <sys:String x:Key="Nav.Threats">Threat database</sys:String>
+    <sys:String x:Key="Nav.Updates">Updates</sys:String>
+    <sys:String x:Key="Nav.Reports">Reports</sys:String>
+    <sys:String x:Key="Nav.Settings">Settings</sys:String>
+
+    <sys:String x:Key="Dash.Protected">Your device is protected</sys:String>
+    <sys:String x:Key="Dash.AtRisk">Needs your attention</sys:String>
+    <sys:String x:Key="Dash.ProtectionStatus">Protection status</sys:String>
+    <sys:String x:Key="Dash.EngineStatus">Scan engines</sys:String>
+    <sys:String x:Key="Dash.LastUpdate">Last definitions update</sys:String>
+    <sys:String x:Key="Dash.LastScan">Last scan</sys:String>
+    <sys:String x:Key="Dash.Threats">Threats needing action</sys:String>
+    <sys:String x:Key="Dash.RealTime">Real-time monitoring</sys:String>
+    <sys:String x:Key="Dash.Behavior">Behaviour monitoring</sys:String>
+    <sys:String x:Key="Dash.Resources">App resource usage</sys:String>
+    <sys:String x:Key="Dash.Cpu">CPU</sys:String>
+    <sys:String x:Key="Dash.Ram">Memory</sys:String>
+    <sys:String x:Key="Dash.QuickScan">Quick scan now</sys:String>
+    <sys:String x:Key="Dash.UpdateNow">Update definitions</sys:String>
+
+    <sys:String x:Key="Scan.Quick">Quick scan</sys:String>
+    <sys:String x:Key="Scan.QuickDesc">Most commonly infected locations</sys:String>
+    <sys:String x:Key="Scan.Full">Full scan</sys:String>
+    <sys:String x:Key="Scan.FullDesc">All fixed drives</sys:String>
+    <sys:String x:Key="Scan.Folder">Folder scan</sys:String>
+    <sys:String x:Key="Scan.FolderDesc">Choose a folder</sys:String>
+    <sys:String x:Key="Scan.File">File scan</sys:String>
+    <sys:String x:Key="Scan.FileDesc">Choose one or more files</sys:String>
+    <sys:String x:Key="Scan.Usb">USB drive scan</sys:String>
+    <sys:String x:Key="Scan.UsbDesc">Removable drives</sys:String>
+    <sys:String x:Key="Scan.Pause">Pause</sys:String>
+    <sys:String x:Key="Scan.Resume">Resume</sys:String>
+    <sys:String x:Key="Scan.Stop">Stop scan</sys:String>
+    <sys:String x:Key="Scan.CurrentFile">Current file</sys:String>
+    <sys:String x:Key="Scan.Elapsed">Elapsed</sys:String>
+    <sys:String x:Key="Scan.Processed">Files scanned</sys:String>
+    <sys:String x:Key="Scan.Findings">Findings that need review</sys:String>
+    <sys:String x:Key="Scan.QuarantineSelected">Quarantine selected</sys:String>
+    <sys:String x:Key="Scan.ArchiveNote">Archives are scanned within safe limits (size, depth, file count). Anything beyond the limits is reported as "Unknown".</sys:String>
+
+    <sys:String x:Key="Col.Path">Path</sys:String>
+    <sys:String x:Key="Col.Verdict">Verdict</sys:String>
+    <sys:String x:Key="Col.Threat">Threat</sys:String>
+    <sys:String x:Key="Col.Engine">Engine</sys:String>
+    <sys:String x:Key="Col.Severity">Severity</sys:String>
+    <sys:String x:Key="Col.Details">Details</sys:String>
+    <sys:String x:Key="Col.Date">Date</sys:String>
+    <sys:String x:Key="Col.Size">Size</sys:String>
+    <sys:String x:Key="Col.Status">Status</sys:String>
+    <sys:String x:Key="Col.Kind">Type</sys:String>
+    <sys:String x:Key="Col.Files">Files</sys:String>
+    <sys:String x:Key="Col.Threats">Threats</sys:String>
+    <sys:String x:Key="Col.Suspicious">Suspicious</sys:String>
+    <sys:String x:Key="Col.Component">Component</sys:String>
+    <sys:String x:Key="Col.Version">Version</sys:String>
+    <sys:String x:Key="Col.Message">Message</sys:String>
+    <sys:String x:Key="Col.Indicators">Indicators</sys:String>
+
+    <sys:String x:Key="Protection.Enabled">Enable real-time protection</sys:String>
+    <sys:String x:Key="Protection.Note">This version watches new and modified files with FileSystemWatcher and scans them after they are written. It is not kernel-level protection and does not prevent a file from running before it is scanned.</sys:String>
+    <sys:String x:Key="Protection.Queue">Queued</sys:String>
+    <sys:String x:Key="Protection.Scanned">Scanned</sys:String>
+    <sys:String x:Key="Protection.Events">Events received</sys:String>
+    <sys:String x:Key="Protection.Coalesced">Duplicates merged</sys:String>
+    <sys:String x:Key="Protection.Errors">Access errors</sys:String>
+    <sys:String x:Key="Protection.Folders">Monitored folders</sys:String>
+    <sys:String x:Key="Protection.Events.Title">Protection events</sys:String>
+    <sys:String x:Key="Protection.Alerts">Behaviour alerts</sys:String>
+    <sys:String x:Key="Protection.Etw">ETW monitoring</sys:String>
+
+    <sys:String x:Key="Quarantine.Restore">Restore</sys:String>
+    <sys:String x:Key="Quarantine.Delete">Delete permanently</sys:String>
+    <sys:String x:Key="Quarantine.Verify">Verify integrity</sys:String>
+    <sys:String x:Key="Quarantine.Note">Quarantined files are encrypted (AES-256-GCM) in a protected folder and cannot be executed. Restore and delete require your confirmation.</sys:String>
+
+    <sys:String x:Key="Threats.QuarantineSelected">Quarantine selected</sys:String>
+    <sys:String x:Key="Threats.Refresh">Refresh</sys:String>
+
+    <sys:String x:Key="Updates.UpdateNow">Check for updates now</sys:String>
+    <sys:String x:Key="Updates.History">Update history</sys:String>
+    <sys:String x:Key="Updates.Note">ClamAV signatures are updated with the official freshclam tool (signature verification and test-load before activation). YARA rule packages are accepted only when signed by the key pinned in Settings; no executables are ever downloaded.</sys:String>
+
+    <sys:String x:Key="Reports.Sessions">Scan sessions</sys:String>
+    <sys:String x:Key="Reports.ExportCsv">Export CSV</sys:String>
+    <sys:String x:Key="Reports.ExportPdf">Export PDF</sys:String>
+    <sys:String x:Key="Reports.Audit">Audit log</sys:String>
+
+    <sys:String x:Key="Settings.General">General</sys:String>
+    <sys:String x:Key="Settings.StartWithWindows">Start with Windows</sys:String>
+    <sys:String x:Key="Settings.Language">Language</sys:String>
+    <sys:String x:Key="Settings.Notifications">Show notifications</sys:String>
+    <sys:String x:Key="Settings.NotifyClean">Notify when a scan finishes clean</sys:String>
+    <sys:String x:Key="Settings.Resources">Resource usage</sys:String>
+    <sys:String x:Key="Settings.Backoff">Pause background scanning when CPU usage exceeds (%)</sys:String>
+    <sys:String x:Key="Settings.Schedule">Scheduled scan</sys:String>
+    <sys:String x:Key="Settings.ScheduleEnabled">Enable scheduled scan</sys:String>
+    <sys:String x:Key="Settings.ScheduleTime">Time (HH:mm)</sys:String>
+    <sys:String x:Key="Settings.Exclusions">Exclusions</sys:String>
+    <sys:String x:Key="Settings.ExcludedFolders">Excluded folders (one per line)</sys:String>
+    <sys:String x:Key="Settings.ExcludedExtensions">Excluded extensions (comma separated)</sys:String>
+    <sys:String x:Key="Settings.ExcludedHashes">Excluded SHA-256 hashes (one per line)</sys:String>
+    <sys:String x:Key="Settings.Monitoring">Monitoring</sys:String>
+    <sys:String x:Key="Settings.RealTime">Run real-time protection</sys:String>
+    <sys:String x:Key="Settings.Behavior">Run behaviour monitoring</sys:String>
+    <sys:String x:Key="Settings.Etw">Use ETW (requires administrator)</sys:String>
+    <sys:String x:Key="Settings.MonitoredFolders">Monitored folders (empty = default user folders)</sys:String>
+    <sys:String x:Key="Settings.Updates">Updates</sys:String>
+    <sys:String x:Key="Settings.AutoUpdate">Automatic updates</sys:String>
+    <sys:String x:Key="Settings.UpdateInterval">Every (hours)</sys:String>
+    <sys:String x:Key="Settings.YaraUrl">YARA rules URL (HTTPS)</sys:String>
+    <sys:String x:Key="Settings.YaraKey">Verification public key (Base64)</sys:String>
+    <sys:String x:Key="Settings.Engine">Scan engine</sys:String>
+    <sys:String x:Key="Settings.UseClamd">Resident engine (faster, uses about 1 GB RAM)</sys:String>
+    <sys:String x:Key="Settings.Yara">Enable YARA-X</sys:String>
+    <sys:String x:Key="Settings.Archives">Scan archives</sys:String>
+    <sys:String x:Key="Settings.MaxFileSize">Maximum file size (MB)</sys:String>
+    <sys:String x:Key="Settings.Timeout">Scan timeout (seconds)</sys:String>
+    <sys:String x:Key="Settings.Privacy">Privacy</sys:String>
+    <sys:String x:Key="Settings.Cloud">Allow sharing hashes (SHA-256 only) with a cloud service — off by default, files are never uploaded</sys:String>
+    <sys:String x:Key="Settings.CleanInReports">Record clean files in reports</sys:String>
+    <sys:String x:Key="Settings.Save">Save settings</sys:String>
+
+    <sys:String x:Key="Level.Low">Low (lightest)</sys:String>
+    <sys:String x:Key="Level.Balanced">Balanced</sys:String>
+    <sys:String x:Key="Level.High">High (fastest)</sys:String>
+
+    <sys:String x:Key="Common.Browse">Browse…</sys:String>
+</ResourceDictionary>

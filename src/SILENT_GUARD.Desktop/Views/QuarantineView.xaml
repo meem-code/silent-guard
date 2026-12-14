@@ -1,0 +1,27 @@
+<UserControl x:Class="SilentGuard.Desktop.Views.QuarantineView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="{DynamicResource Nav.Quarantine}" Style="{StaticResource TitleText}" />
+        <Border DockPanel.Dock="Top" Style="{StaticResource Card}">
+            <TextBlock Text="{DynamicResource Quarantine.Note}" Style="{StaticResource MutedText}" FontSize="13" />
+        </Border>
+        <DockPanel DockPanel.Dock="Top" Margin="2,6">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="{DynamicResource Quarantine.Verify}" Command="{Binding VerifyCommand}" Style="{StaticResource SecondaryButton}" />
+                <Button Content="{DynamicResource Quarantine.Restore}" Command="{Binding RestoreCommand}" Style="{StaticResource SecondaryButton}" />
+                <Button Content="{DynamicResource Quarantine.Delete}" Command="{Binding DeleteCommand}" Style="{StaticResource DangerButton}" />
+            </StackPanel>
+            <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" Margin="6,0" />
+        </DockPanel>
+        <DataGrid ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" SelectionMode="Single" Margin="6">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="{StaticResource Col.Date}" Binding="{Binding QuarantinedAt, Converter={StaticResource LocalTime}}" Width="150" />
+                <DataGridTextColumn Header="{StaticResource Col.Threat}" Binding="{Binding ThreatName}" Width="200" />
+                <DataGridTextColumn Header="{StaticResource Col.Path}" Binding="{Binding OriginalPath}" Width="*" />
+                <DataGridTextColumn Header="{StaticResource Col.Size}" Binding="{Binding SizeBytes, Converter={StaticResource Bytes}}" Width="90" />
+                <DataGridTextColumn Header="SHA-256" Binding="{Binding Sha256}" Width="220" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,68 @@
+<UserControl x:Class="SilentGuard.Desktop.Views.ProtectionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="{DynamicResource Nav.Protection}" Style="{StaticResource TitleText}" />
+
+        <Border DockPanel.Dock="Top" Style="{StaticResource Card}">
+            <StackPanel>
+                <CheckBox IsChecked="{Binding IsEnabled}" Content="{DynamicResource Protection.Enabled}" FontSize="15" />
+                <TextBlock Text="{DynamicResource Protection.Note}" Style="{StaticResource MutedText}" Foreground="{StaticResource WarningBrush}" Margin="0,4,0,0" />
+            </StackPanel>
+        </Border>
+
+        <UniformGrid DockPanel.Dock="Top" Columns="6">
+            <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="{DynamicResource Protection.Queue}" Style="{StaticResource MutedText}" /><TextBlock Text="{Binding QueueText}" FontSize="20" FontWeight="Bold" /></StackPanel></Border>
+            <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="{DynamicResource Protection.Scanned}" Style="{StaticResource MutedText}" /><TextBlock Text="{Binding ScannedText}" FontSize="20" FontWeight="Bold" /></StackPanel></Border>
+            <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="{DynamicResource Protection.Events}" Style="{StaticResource MutedText}" /><TextBlock Text="{Binding EventsText}" FontSize="20" FontWeight="Bold" /></StackPanel></Border>
+            <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="{DynamicResource Protection.Coalesced}" Style="{StaticResource MutedText}" /><TextBlock Text="{Binding CoalescedText}" FontSize="20" FontWeight="Bold" /></StackPanel></Border>
+            <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="{DynamicResource Protection.Errors}" Style="{StaticResource MutedText}" /><TextBlock Text="{Binding ErrorsText}" FontSize="20" FontWeight="Bold" /></StackPanel></Border>
+            <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="{DynamicResource Protection.Etw}" Style="{StaticResource MutedText}" /><TextBlock Text="{Binding EtwText}" FontSize="12" /></StackPanel></Border>
+        </UniformGrid>
+
+        <Expander DockPanel.Dock="Top" Header="{DynamicResource Protection.Folders}" Foreground="{StaticResource TextBrush}" Margin="6">
+            <ItemsControl ItemsSource="{Binding Folders}" Margin="12,4">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate><TextBlock Text="{Binding}" FlowDirection="LeftToRight" HorizontalAlignment="Right" Style="{StaticResource MutedText}" /></DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Expander>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="{DynamicResource Protection.Events.Title}" Style="{StaticResource SectionText}" Margin="6,8,6,4" />
+            <DataGrid Grid.Row="1" ItemsSource="{Binding Events}" Margin="6">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="{StaticResource Col.Date}" Binding="{Binding Time, Converter={StaticResource LocalTime}}" Width="150" />
+                    <DataGridTemplateColumn Header="{StaticResource Col.Verdict}" Width="90">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate><TextBlock Text="{Binding Verdict, Converter={StaticResource EnumText}}" Foreground="{Binding Verdict, Converter={StaticResource VerdictBrush}}" VerticalAlignment="Center" /></DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="{StaticResource Col.Message}" Binding="{Binding Message}" Width="280" />
+                    <DataGridTextColumn Header="{StaticResource Col.Path}" Binding="{Binding Path}" Width="*" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <TextBlock Grid.Row="2" Text="{DynamicResource Protection.Alerts}" Style="{StaticResource SectionText}" Margin="6,8,6,4" />
+            <DataGrid Grid.Row="3" ItemsSource="{Binding Alerts}" Margin="6">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="{StaticResource Col.Date}" Binding="{Binding RaisedAt, Converter={StaticResource LocalTime}}" Width="150" />
+                    <DataGridTemplateColumn Header="{StaticResource Col.Severity}" Width="80">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate><TextBlock Text="{Binding Severity, Converter={StaticResource EnumText}}" Foreground="{Binding Severity, Converter={StaticResource VerdictBrush}}" VerticalAlignment="Center" /></DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="{StaticResource Col.Threat}" Binding="{Binding Title}" Width="200" />
+                    <DataGridTextColumn Header="Score" Binding="{Binding Score}" Width="60" />
+                    <DataGridTextColumn Header="PID" Binding="{Binding ProcessName}" Width="120" />
+                    <DataGridTextColumn Header="{StaticResource Col.Indicators}" Binding="{Binding Indicators, Converter={StaticResource Join}}" Width="*" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,31 @@
+<UserControl x:Class="SilentGuard.Desktop.Views.ThreatsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="{DynamicResource Nav.Threats}" Style="{StaticResource TitleText}" />
+        <DockPanel DockPanel.Dock="Top" Margin="2,6">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="{DynamicResource Threats.Refresh}" Command="{Binding RefreshCommand}" Style="{StaticResource SecondaryButton}" />
+                <Button Content="تجاهل المحدد" Command="{Binding IgnoreSelectedCommand}" CommandParameter="{Binding SelectedItems, ElementName=Grid}" Style="{StaticResource SecondaryButton}" />
+                <Button Content="{DynamicResource Threats.QuarantineSelected}" Command="{Binding QuarantineSelectedCommand}" CommandParameter="{Binding SelectedItems, ElementName=Grid}" Style="{StaticResource DangerButton}" />
+            </StackPanel>
+            <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" Margin="6,0" />
+        </DockPanel>
+        <DataGrid x:Name="Grid" ItemsSource="{Binding Items}" Margin="6">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="{StaticResource Col.Date}" Binding="{Binding DetectedAt, Converter={StaticResource LocalTime}}" Width="150" />
+                <DataGridTemplateColumn Header="{StaticResource Col.Verdict}" Width="80">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate><TextBlock Text="{Binding Verdict, Converter={StaticResource EnumText}}" Foreground="{Binding Verdict, Converter={StaticResource VerdictBrush}}" VerticalAlignment="Center" /></DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="{StaticResource Col.Threat}" Binding="{Binding ThreatName}" Width="200" />
+                <DataGridTextColumn Header="{StaticResource Col.Severity}" Binding="{Binding Severity, Converter={StaticResource EnumText}}" Width="70" />
+                <DataGridTextColumn Header="{StaticResource Col.Engine}" Binding="{Binding Engine}" Width="80" />
+                <DataGridTextColumn Header="{StaticResource Col.Status}" Binding="{Binding Status, Converter={StaticResource EnumText}}" Width="100" />
+                <DataGridTextColumn Header="{StaticResource Col.Path}" Binding="{Binding FilePath}" Width="*" />
+                <DataGridTextColumn Header="SHA-256" Binding="{Binding Sha256}" Width="200" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,11 @@
+{
+  "product": "SILENT GUARD Antivirus",
+  "version": "0.9.0",
+  "channel": "preview",
+  "targets": ["Windows 10 x64 (1809+)", "Windows 11 x64"],
+  "runtime": ".NET 10 (self-contained in installer)",
+  "engines": {
+    "clamav": "bundled by scripts/package.ps1 (Authenticode-verified official build)",
+    "yara-x": "bundled by scripts/package.ps1 (SHA-256-verified official release)"
+  }
+}

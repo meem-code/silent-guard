@@ -1,0 +1,122 @@
+<UserControl x:Class="SilentGuard.Desktop.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="{DynamicResource Nav.Settings}" Style="{StaticResource TitleText}" />
+        <DockPanel DockPanel.Dock="Bottom" Margin="6">
+            <Button DockPanel.Dock="Right" Content="{DynamicResource Settings.Save}" Command="{Binding SaveCommand}" Padding="28,8" />
+            <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" Foreground="{StaticResource GreenLightBrush}" />
+        </DockPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <UniformGrid Columns="2" VerticalAlignment="Top">
+                <!-- General -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Settings.General}" Style="{StaticResource SectionText}" />
+                        <CheckBox Content="{DynamicResource Settings.StartWithWindows}" IsChecked="{Binding Model.StartWithWindows}" />
+                        <CheckBox Content="{DynamicResource Settings.Notifications}" IsChecked="{Binding Model.NotificationsEnabled}" />
+                        <CheckBox Content="{DynamicResource Settings.NotifyClean}" IsChecked="{Binding Model.NotifyOnCleanScan}" />
+                        <TextBlock Text="{DynamicResource Settings.Language}" Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                        <ComboBox ItemsSource="{Binding Languages}" DisplayMemberPath="Text" SelectedValuePath="Value" SelectedValue="{Binding Model.Language}" HorizontalAlignment="Left" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Resources -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Settings.Resources}" Style="{StaticResource SectionText}" />
+                        <ComboBox ItemsSource="{Binding ResourceLevels}" DisplayMemberPath="Text" SelectedValuePath="Value" SelectedValue="{Binding Model.ResourceLevel}" HorizontalAlignment="Left" />
+                        <TextBlock Text="{DynamicResource Settings.Backoff}" Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                        <TextBox Text="{Binding Model.BackoffCpuPercent}" Width="80" HorizontalAlignment="Left" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Schedule -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Settings.Schedule}" Style="{StaticResource SectionText}" />
+                        <CheckBox Content="{DynamicResource Settings.ScheduleEnabled}" IsChecked="{Binding Model.ScheduledScanEnabled}" />
+                        <StackPanel Orientation="Horizontal">
+                            <ComboBox ItemsSource="{Binding ScheduleKinds}" DisplayMemberPath="Text" SelectedValuePath="Value" SelectedValue="{Binding Model.ScheduledScanKind}" MinWidth="120" />
+                            <ComboBox ItemsSource="{Binding ScheduleDays}" DisplayMemberPath="Text" SelectedValuePath="Value" SelectedValue="{Binding ScheduleDay}" MinWidth="110" Margin="8,4" />
+                        </StackPanel>
+                        <TextBlock Text="{DynamicResource Settings.ScheduleTime}" Style="{StaticResource MutedText}" />
+                        <TextBox Text="{Binding ScheduleTime}" Width="80" HorizontalAlignment="Left" FlowDirection="LeftToRight" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Monitoring -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Settings.Monitoring}" Style="{StaticResource SectionText}" />
+                        <CheckBox Content="{DynamicResource Settings.RealTime}" IsChecked="{Binding Model.RealTimeProtectionEnabled}" />
+                        <CheckBox Content="عزل التهديدات المؤكدة تلقائياً (لا يشمل المشبوه)" IsChecked="{Binding Model.AutoQuarantineThreats}" />
+                        <CheckBox Content="{DynamicResource Settings.Behavior}" IsChecked="{Binding Model.BehaviorMonitoringEnabled}" />
+                        <CheckBox Content="{DynamicResource Settings.Etw}" IsChecked="{Binding Model.EtwEnabled}" />
+                        <DockPanel Margin="0,6,0,0">
+                            <Button DockPanel.Dock="Right" Content="{DynamicResource Common.Browse}" Command="{Binding AddMonitoredFolderCommand}" Style="{StaticResource SecondaryButton}" Padding="8,2" />
+                            <TextBlock Text="{DynamicResource Settings.MonitoredFolders}" Style="{StaticResource MutedText}" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <TextBox Text="{Binding MonitoredFolders}" AcceptsReturn="True" Height="70" VerticalScrollBarVisibility="Auto" FlowDirection="LeftToRight" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Exclusions -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Settings.Exclusions}" Style="{StaticResource SectionText}" />
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="{DynamicResource Common.Browse}" Command="{Binding AddExcludedFolderCommand}" Style="{StaticResource SecondaryButton}" Padding="8,2" />
+                            <TextBlock Text="{DynamicResource Settings.ExcludedFolders}" Style="{StaticResource MutedText}" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <TextBox Text="{Binding ExcludedFolders}" AcceptsReturn="True" Height="70" VerticalScrollBarVisibility="Auto" FlowDirection="LeftToRight" />
+                        <TextBlock Text="{DynamicResource Settings.ExcludedExtensions}" Style="{StaticResource MutedText}" Margin="0,6,0,0" />
+                        <TextBox Text="{Binding ExcludedExtensions}" FlowDirection="LeftToRight" />
+                        <TextBlock Text="{DynamicResource Settings.ExcludedHashes}" Style="{StaticResource MutedText}" Margin="0,6,0,0" />
+                        <TextBox Text="{Binding ExcludedHashes}" AcceptsReturn="True" Height="60" VerticalScrollBarVisibility="Auto" FlowDirection="LeftToRight" FontFamily="Consolas" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Engine -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Settings.Engine}" Style="{StaticResource SectionText}" />
+                        <CheckBox Content="{DynamicResource Settings.Yara}" IsChecked="{Binding Model.YaraEnabled}" />
+                        <CheckBox Content="{DynamicResource Settings.Archives}" IsChecked="{Binding Model.ScanArchives}" />
+                        <CheckBox Content="{DynamicResource Settings.UseClamd}" IsChecked="{Binding Model.UseClamdDaemon}" />
+                        <TextBlock Text="{DynamicResource Settings.MaxFileSize}" Style="{StaticResource MutedText}" Margin="0,6,0,0" />
+                        <TextBox Text="{Binding Model.MaxFileSizeMb}" Width="80" HorizontalAlignment="Left" />
+                        <TextBlock Text="{DynamicResource Settings.Timeout}" Style="{StaticResource MutedText}" Margin="0,6,0,0" />
+                        <TextBox Text="{Binding Model.EngineTimeoutSeconds}" Width="80" HorizontalAlignment="Left" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Updates -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Settings.Updates}" Style="{StaticResource SectionText}" />
+                        <CheckBox Content="{DynamicResource Settings.AutoUpdate}" IsChecked="{Binding Model.AutoUpdateEnabled}" />
+                        <TextBlock Text="{DynamicResource Settings.UpdateInterval}" Style="{StaticResource MutedText}" />
+                        <TextBox Text="{Binding Model.UpdateIntervalHours}" Width="80" HorizontalAlignment="Left" />
+                        <TextBlock Text="{DynamicResource Settings.YaraUrl}" Style="{StaticResource MutedText}" Margin="0,6,0,0" />
+                        <TextBox Text="{Binding Model.YaraRulesUpdateUrl}" FlowDirection="LeftToRight" />
+                        <TextBlock Text="{DynamicResource Settings.YaraKey}" Style="{StaticResource MutedText}" Margin="0,6,0,0" />
+                        <TextBox Text="{Binding Model.YaraRulesPublicKey}" FlowDirection="LeftToRight" FontFamily="Consolas" TextWrapping="Wrap" Height="50" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Privacy -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Settings.Privacy}" Style="{StaticResource SectionText}" />
+                        <CheckBox IsChecked="{Binding Model.CloudHashLookupConsent}">
+                            <TextBlock Text="{DynamicResource Settings.Cloud}" />
+                        </CheckBox>
+                        <TextBlock Text="ملاحظة: لا توجد خدمة سحابية مدمجة في هذا الإصدار؛ هذا الخيار يحفظ موافقتك فقط لاستخدامها مستقبلاً." Style="{StaticResource MutedText}" />
+                        <CheckBox Content="{DynamicResource Settings.CleanInReports}" IsChecked="{Binding Model.RecordCleanFilesInReports}" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>
