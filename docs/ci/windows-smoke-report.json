@@ -1,0 +1,104 @@
+{
+  "installer": "SilentGuard-Setup-0.9.0-x64.exe",
+  "os": "Microsoft Windows NT 10.0.26100.0",
+  "checks": {
+    "install.exitcode": {
+      "ok": true,
+      "detail": 0
+    },
+    "install.exe": {
+      "ok": true,
+      "detail": null
+    },
+    "install.clamscan": {
+      "ok": true,
+      "detail": null
+    },
+    "install.yr": {
+      "ok": true,
+      "detail": null
+    },
+    "install.rules": {
+      "ok": true,
+      "detail": null
+    },
+    "install.clamscan.signature": {
+      "ok": true,
+      "detail": 2
+    },
+    "app.running": {
+      "ok": true,
+      "detail": "pid 4636"
+    },
+    "app.started.log": {
+      "ok": true,
+      "detail": {
+        "IgnoreCase": true,
+        "LineNumber": 1,
+        "Line": "2026-12-14 16:49:56.587 [Information] SilentGuard.Desktop.Services.AppHost: SILENT GUARD started. clamscan=C:\\Program Files\\SILENT GUARD Smoke\\engines\\clamav\\clamscan.exe freshclam=C:\\Program Files\\SILENT GUARD Smoke\\engines\\clamav\\freshclam.exe yr=C:\\Program Files\\SILENT GUARD Smoke\\engines\\yara-x\\yr.exe\r",
+        "Filename": "InputStream",
+        "Path": "InputStream",
+        "Pattern": "started",
+        "Context": null,
+        "Matches": [
+          {
+            "Groups": "started",
+            "Success": true,
+            "Name": "0",
+            "Captures": "started",
+            "Index": 89,
+            "Length": 7,
+            "Value": "started",
+            "ValueSpan": null
+          }
+        ]
+      }
+    },
+    "app.engines.discovered": {
+      "ok": true,
+      "detail": null
+    },
+    "app.database": {
+      "ok": true,
+      "detail": null
+    },
+    "app.quarantine.dir": {
+      "ok": true,
+      "detail": null
+    },
+    "app.no.errors.in.log": {
+      "ok": true,
+      "detail": null
+    },
+    "app.screenshot": {
+      "ok": true,
+      "detail": null
+    },
+    "idle.cpu.below.1pct": {
+      "ok": true,
+      "detail": "0.508%"
+    },
+    "idle.workingset.target.50-100MB": {
+      "ok": false,
+      "detail": "167.3 MB (private 71 MB)"
+    },
+    "uninstall.exitcode": {
+      "ok": true,
+      "detail": 0
+    },
+    "uninstall.removed.exe": {
+      "ok": true,
+      "detail": null
+    },
+    "uninstall.kept.userdata": {
+      "ok": true,
+      "detail": null
+    }
+  },
+  "idle": {
+    "seconds": 60,
+    "cpuPercent": 0.508,
+    "workingSetMb": 167.3,
+    "privateMb": 71.0
+  }
+}
