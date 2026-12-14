@@ -1,87 +1,140 @@
+<div align="center">
+
+<img src="src/SILENT_GUARD.Desktop/Assets/silentguard.png" width="120" alt="SILENT GUARD logo">
+
 # SILENT GUARD Antivirus
 
-**© 2026 Eng. Abdullah (meem-code) — جميع الحقوق محفوظة · [facebook.com/meem.code](https://www.facebook.com/meem.code/)**
+**برنامج مكافحة فيروسات خفيف واحترافي لنظام Windows بواجهة عربية كاملة**<br>
+**A lightweight, professional antivirus for Windows with a full Arabic (RTL) interface**
 
-<p align="center"><img src="src/SILENT_GUARD.Desktop/Assets/silentguard.png" width="120" alt="SILENT GUARD"></p>
+![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0B1F3A)
+![.NET 10](https://img.shields.io/badge/.NET-10-1E9E6A)
+![Engines](https://img.shields.io/badge/engines-ClamAV%20%2B%20YARA--X-0B1F3A)
+![Tests](https://img.shields.io/badge/tests-144%20passing%20on%20Windows-1E9E6A)
+![License](https://img.shields.io/badge/license-All%20rights%20reserved-E5484D)
 
-برنامج مكافحة فيروسات لنظام **Windows 10 / Windows 11 (x64)** مبني بـ **C# و.NET 10 وWPF**، بواجهة عربية كاملة (RTL)، ويعتمد على محركات فحص حقيقية:
+© 2026 **Eng. Abdullah (meem-code)** · [facebook.com/meem.code](https://www.facebook.com/meem.code/)
 
-| المكوّن | التقنية | طريقة التكامل |
-|---|---|---|
-| محرك التواقيع الأساسي | **ClamAV** | `clamscan` (CLI) لكل دفعة ملفات، أو `clamd` مقيم على 127.0.0.1 (اختياري) |
-| تحليل الأنماط | **YARA-X** | أداة `yr` الرسمية: تجميع القواعد مرة واحدة ثم `scan --compiled-rules --scan-list --output-format=ndjson` |
-| البصمات | **SHA-256** | لكل ملف؛ ذاكرة مؤقتة مُتحقَّق منها (الحجم + وقت التعديل + البصمة + إصدار المحركات) |
-| السلوك | **ETW + FileSystemWatcher** | تحليل نقاط (درجات خطورة) — لا يُعدّ أي مؤشر منفرد دليلاً |
-| قاعدة البيانات | **SQLite** | الجلسات، النتائج، التهديدات، الحجر، الإعدادات، سجل العمليات، التحديثات |
-| الحجر الصحي | **AES-256-GCM** | تشفير متدفق بمقاطع موثّقة، مفتاح محمي بـ DPAPI، مجلد بصلاحيات مقيّدة |
+<img src="docs/ci/windows-main-window.png" width="820" alt="SILENT GUARD running on Windows">
 
-> **حالة الإصدار 0.9.0 (معاينة):** المكتبات والاختبارات مبنية ومختبرة فعلياً (146 اختباراً ناجحاً مقابل محركات ClamAV وYARA-X حقيقية). تطبيق WPF وملف المُثبّت **مبنيان لكن لم يُشغَّلا على Windows بعد** — راجع [`docs/STATUS.md`](docs/STATUS.md) للتفاصيل الدقيقة لما نُفّذ وما لم يُختبر.
+[العربية](#العربية) · [English](#english)
 
-## الحالات المعتمدة للنتائج
+</div>
+
+---
+
+<div dir="rtl">
+
+## العربية
+
+**SILENT GUARD** برنامج مكافحة فيروسات لنظامي Windows 10 وWindows 11 (64-bit)، مبني بـ C# و.NET 10 وWPF، ويعتمد على محركات فحص حقيقية ومعروفة بدلاً من واجهة شكلية.
+
+### المزايا
+
+- **فحص متعدد المحركات:** ClamAV لكشف التواقيع، وYARA-X لتحليل الأنماط، وبصمة SHA-256 لكل ملف.
+- **أنواع الفحص:** سريع، شامل، مجلد محدد، ملف محدد، قرص USB، والملفات المضغوطة ضمن حدود آمنة. مع إيقاف مؤقت واستئناف، وعرض التقدم واسم الملف الجاري والوقت المستغرق.
+- **حماية فورية:** مراقبة الملفات الجديدة والمعدّلة وفحصها تلقائياً، مع منع تكرار الفحص.
+- **مراقبة السلوك:** كشف مؤشرات برامج الفدية والعمليات المشبوهة وتغييرات عناصر بدء التشغيل، بدرجات خطورة ودون اعتبار أي مؤشر منفرد دليلاً قاطعاً.
+- **حجر صحي آمن:** الملفات المعزولة مشفّرة (AES-256-GCM) ولا يمكن تشغيلها، ويُتحقق من بصمتها قبل العزل وبعده وعند الاستعادة.
+- **تحديثات موثوقة:** تواقيع ClamAV عبر أداته الرسمية، وقواعد YARA تُقبل فقط إذا كانت موقّعة رقمياً.
+- **تقارير** بصيغة CSV وPDF بالعربية، وقاعدة بيانات SQLite لسجل الفحص والتهديدات.
+- **خفيف:** استهلاك المعالج أثناء الخمول نحو 0.5٪ (مقاس على Windows).
+
+### نتائج الفحص
 
 | الحالة | المعنى |
 |---|---|
-| `Clean` نظيف | اكتمل الفحص في **كل** المحركات المفعّلة دون اكتشاف، والمحرك الأساسي (ClamAV) شارك فعلاً |
-| `Threat` تهديد | اكتشاف مؤكد من محرك تواقيع موثوق |
-| `Suspicious` مشبوه | نمط أو سلوك يحتاج مراجعة — **لا يُحذف ولا يُعزل تلقائياً أبداً** |
-| `Unknown` غير محسوم | تعذّر التأكد (تجاوز حدود الأرشيف، تشفير، حجم كبير، محرك غير متاح) |
-| `Error` خطأ | فشل الفحص (صلاحيات، توقف المحرك، انتهاء المهلة) |
+| نظيف | اكتمل الفحص في كل المحركات دون اكتشاف |
+| تهديد | اكتشاف مؤكد من محرك موثوق |
+| مشبوه | نمط أو سلوك يحتاج مراجعة، ولا يُحذف تلقائياً أبداً |
+| غير محسوم | تعذّر تأكيد سلامة الملف |
+| خطأ | فشلت عملية الفحص |
 
-لا تتحول `Unknown` أو `Error` إلى `Clean` في أي مسار من مسارات الكود (مُختبر في `VerdictAggregatorTests`).
+### التثبيت
 
-## البدء السريع (للمطوّر)
+1. نزّل المُثبّت `SilentGuard-Setup-0.9.0-x64.exe` من صفحة [الإصدارات (Releases)](../../releases).
+2. شغّله. المُثبّت غير موقّع رقمياً بعد، لذلك قد يظهر تحذير من Windows: اضغط «More info» ثم «Run anyway».
+3. بعد التثبيت افتح قسم **التحديثات** واضغط «التحقق من التحديثات الآن» لتنزيل قواعد الفحص.
 
-المتطلبات: Windows 10/11 x64، [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)، Visual Studio 2022 17.14+ أو 2026 (اختياري)، PowerShell 7.
+### ملاحظات صريحة
+
+- هذا **إصدار معاينة (0.9.0)**.
+- الحماية الفورية تعمل على مستوى المستخدم: تفحص الملف بعد كتابته، ولا تمنع تشغيله قبل الفحص.
+- البرنامج **لا يعطّل Microsoft Defender** ويعمل بجانبه.
+- **لا تُرفع ملفاتك إلى الإنترنت** أبداً.
+
+### للمطوّرين
 
 ```powershell
-git clone <repo> SILENT_GUARD; cd SILENT_GUARD
-./scripts/build.ps1                    # restore + build (warnings as errors)
-./scripts/test.ps1                     # unit + integration + security tests
-dotnet run --project src/SILENT_GUARD.Desktop
+./scripts/build.ps1     # البناء
+./scripts/test.ps1      # الاختبارات
+./scripts/package.ps1   # بناء المُثبّت
 ```
 
-لتشغيل الفحص فعلياً يحتاج البرنامج إلى ClamAV (وYARA-X اختيارياً):
+التوثيق التفصيلي (بالعربية) في مجلد [`docs/`](docs): البنية، الأمان، التثبيت، التطوير، الاختبارات، وتقرير الحالة.
 
-1. **الطريقة الموصى بها:** `./scripts/package.ps1` يُنزّل الإصدارات الرسمية، يتحقق من توقيع Authenticode لملفات ClamAV ومن SHA-256 لـ YARA-X، ويضعها في `engines/`.
-2. **أو** ثبّت ClamAV من [clamav.net](https://www.clamav.net/downloads) في `C:\Program Files\ClamAV` — يكتشفه البرنامج تلقائياً.
-3. افتح البرنامج ← **التحديثات** ← «التحقق من التحديثات الآن» لتنزيل التواقيع عبر `freshclam`.
+### الحقوق
 
-فتح الحل في Visual Studio: `SILENT_GUARD.sln`.
+**© 2026 م. عبدالله (Eng. Abdullah — meem-code). جميع الحقوق محفوظة.**
+الكود منشور للاطلاع فقط. يُمنع نسخه أو تعديله أو إعادة نشره أو بيعه دون إذن كتابي. راجع ملف [`LICENSE`](LICENSE).
+للتواصل وطلب الإذن: [facebook.com/meem.code](https://www.facebook.com/meem.code/)
 
-## بنية المشروع
+</div>
 
+---
+
+## English
+
+**SILENT GUARD** is an antivirus for Windows 10 and Windows 11 (64-bit), built with C#, .NET 10 and WPF. It relies on real, well-known scanning engines rather than a cosmetic interface.
+
+### Features
+
+- **Multi-engine scanning:** ClamAV for signature detection, YARA-X for pattern rules, and a SHA-256 fingerprint for every file.
+- **Scan types:** quick, full, folder, file, USB drive, and archives within safe limits. Includes pause and resume, progress, the current file name and elapsed time.
+- **Real-time protection:** new and modified files are scanned automatically, with duplicate scans suppressed.
+- **Behaviour monitoring:** ransomware indicators, suspicious processes and startup-entry changes, scored by severity. No single indicator is treated as proof.
+- **Safe quarantine:** isolated files are encrypted (AES-256-GCM) and cannot run. Their SHA-256 is verified before isolation, after it, and on restore.
+- **Trusted updates:** ClamAV signatures through its official updater; YARA rule packages are accepted only when digitally signed.
+- **Reports** in CSV and Arabic PDF, with a SQLite history of scans and threats.
+- **Lightweight:** about 0.5% CPU while idle (measured on Windows).
+
+### Scan results
+
+| Verdict | Meaning |
+|---|---|
+| Clean | Every engine finished with no detection |
+| Threat | Confirmed detection by a trusted engine |
+| Suspicious | A pattern or behaviour that needs review; never deleted automatically |
+| Unknown | The file could not be confirmed safe |
+| Error | The scan itself failed |
+
+### Installation
+
+1. Download `SilentGuard-Setup-0.9.0-x64.exe` from the [Releases](../../releases) page.
+2. Run it. The installer is not code-signed yet, so Windows SmartScreen may warn you: click "More info", then "Run anyway".
+3. After installing, open **Updates** and click "Check for updates now" to download the scanning signatures.
+
+### Honest notes
+
+- This is a **preview release (0.9.0)**.
+- Real-time protection runs in user mode: it scans a file after it is written and does not block it from running before the scan.
+- It **does not disable Microsoft Defender** and runs alongside it.
+- **Your files are never uploaded** anywhere.
+
+### For developers
+
+```powershell
+./scripts/build.ps1     # build
+./scripts/test.ps1      # tests
+./scripts/package.ps1   # build the installer
 ```
-SILENT_GUARD/
-├── SILENT_GUARD.sln, Directory.Build.props, Directory.Packages.props (إصدارات مثبّتة مركزياً)
-├── src/
-│   ├── SILENT_GUARD.Core            النماذج، الواجهات، تجميع النتائج، التحقق من المسارات، الجدولة
-│   ├── SILENT_GUARD.Infrastructure  SHA-256، تشغيل العمليات الآمن، تعداد الملفات، الاستثناءات، الحِمل، التقارير CSV/PDF، السجلات
-│   ├── SILENT_GUARD.Database        SQLite: المخطط والمستودعات
-│   ├── SILENT_GUARD.Scanner         محرك ClamAV (clamscan/clamd) ومنسّق الفحص (دفعات، إيقاف/استئناف، ذاكرة مؤقتة)
-│   ├── SILENT_GUARD.Yara            محرك YARA-X
-│   ├── SILENT_GUARD.Quarantine      الحجر الصحي المشفّر
-│   ├── SILENT_GUARD.Monitoring      الحماية الفورية، تحليل السلوك، ETW، مراقبة عناصر بدء التشغيل
-│   ├── SILENT_GUARD.Updates         freshclam + حزم قواعد YARA الموقّعة مع الاسترداد
-│   └── SILENT_GUARD.Desktop         تطبيق WPF (MVVM)، أيقونة شريط المهام، الإشعارات
-├── tests/  UnitTests · IntegrationTests · SecurityTests
-├── rules/  قواعد YARA المضمّنة (مكتوبة لهذا المشروع — جميع الحقوق محفوظة)
-├── engines/ مكان ملفات ClamAV وYARA-X (يملؤه package.ps1)
-├── installer/ سكربت Inno Setup، الأيقونة، معلومات الإصدار
-├── scripts/ build · test · publish · package · sign-rules
-└── docs/ ARCHITECTURE · SECURITY · INSTALLATION · DEVELOPMENT · TESTING · STATUS
-```
 
-## ملاحظات مهمة وصريحة
+Detailed documentation (in Arabic) is in [`docs/`](docs): architecture, security, installation, development, testing and status report.
 
-- **الحماية الفورية في هذا الإصدار تعمل على مستوى المستخدم** (FileSystemWatcher + طابور + Debounce). تفحص الملف **بعد** كتابته، و**لا تمنع تشغيله قبل الفحص**، وليست حماية على مستوى النواة. المنع المسبق يتطلب Minifilter Driver موقّعاً — مرحلة مستقبلية مستقلة.
-- البرنامج **لا يعطّل Microsoft Defender** ولا يتجاوز أي حماية في Windows، ويعمل بجانبه.
-- **لا تُرفع ملفات المستخدم إلى الإنترنت.** مشاركة البصمات السحابية معطّلة افتراضياً (ولا توجد خدمة سحابية مدمجة حالياً).
-- مع قواعد ClamAV الرسمية الكاملة، تحميل `clamscan` للقواعد يستغرق ثوانٍ في كل دفعة؛ «المحرك المقيم» (clamd) أسرع بكثير لكنه يستهلك نحو 1 GB من الذاكرة. لذلك هو معطّل افتراضياً حفاظاً على الخفة.
+### Copyright
 
-## الحقوق والترخيص
+**© 2026 Eng. Abdullah (meem-code). All rights reserved.**
+The source code is published for viewing only. Copying, modifying, redistributing or selling it without written permission is prohibited. See [`LICENSE`](LICENSE).
+Contact and permission requests: [facebook.com/meem.code](https://www.facebook.com/meem.code/)
 
-**© 2026 م. عبدالله — Eng. Abdullah (meem-code). جميع الحقوق محفوظة.**
-صفحتنا: <https://www.facebook.com/meem.code/>
-
-هذا برنامج مملوك: يُمنع نسخ الكود أو تعديله أو نشره أو توزيعه أو بيعه دون إذن كتابي — انظر [`LICENSE`](LICENSE).
-المكونات الخارجية (ClamAV بترخيص GPL-2.0، YARA-X بترخيص BSD-3، QuestPDF بترخيص Community) تبقى خاضعة لتراخيصها، وتُستدعى المحركات كبرامج منفصلة دون تعديل.
+Third-party engines keep their own licenses: ClamAV (GPL-2.0) and YARA-X (BSD-3-Clause) run as separate, unmodified programs.
