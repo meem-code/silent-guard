@@ -99,11 +99,13 @@ public class ClamAvEngineTests
         Assert.Equal(ScanVerdict.Unknown, r[file].Verdict);
     }
 
-    [EngineFact("unix")]
+    [Fact]
     public async Task Engine_timeout_marks_files_as_error()
     {
         await using var sb = new Sandbox();
-        var fake = FakeEngine(sb, "#!/bin/sh\nsleep 30\n");
+        var fake = OperatingSystem.IsWindows()
+            ? FakeEngine(sb, "@echo off\r\nping -n 31 127.0.0.1 >nul\r\n")
+            : FakeEngine(sb, "#!/bin/sh\nsleep 30\n");
         var file = sb.Write("a.txt", "x");
         var engine = sb.ClamAv(fake);
         var sw = System.Diagnostics.Stopwatch.StartNew();
@@ -113,14 +115,16 @@ public class ClamAvEngineTests
         Assert.True(sw.Elapsed < TimeSpan.FromSeconds(15), "timeout must kill the engine process");
     }
 
-    [EngineFact("unix")]
+    [Fact]
     public async Task Engine_crash_marks_unreported_files_as_error()
     {
         await using var sb = new Sandbox();
         var a = sb.Write("a.txt", "x");
         var b = sb.Write("b.txt", "y");
         // Reports the first file, then dies like a crashed engine.
-        var fake = FakeEngine(sb, $"#!/bin/sh\necho '{a}: OK'\necho 'LibClamAV Error: cli_loaddb(): segfault' >&2\nexit 2\n");
+        var fake = OperatingSystem.IsWindows()
+            ? FakeEngine(sb, $"@echo off\r\necho {a}: OK\r\necho LibClamAV Error: cli_loaddb(): segfault 1>&2\r\nexit /b 2\r\n")
+            : FakeEngine(sb, $"#!/bin/sh\necho '{a}: OK'\necho 'LibClamAV Error: cli_loaddb(): segfault' >&2\nexit 2\n");
         var r = await sb.ClamAv(fake).ScanBatchAsync([a, b], Options, null, default);
         Assert.Equal(ScanVerdict.Clean, r[a].Verdict);
         Assert.Equal(ScanVerdict.Error, r[b].Verdict);
@@ -149,9 +153,13 @@ public class ClamAvEngineTests
 
     private static string FakeEngine(Sandbox sb, string script)
     {
-        var path = Path.Combine(sb.Root, "fake-clamscan-" + Guid.NewGuid().ToString("N")[..6]);
+        var path = Path.Combine(sb.Root, "fake-clamscan-" + Guid.NewGuid().ToString("N")[..6] + (OperatingSystem.IsWindows() ? ".cmd" : string.Empty));
         File.WriteAllText(path, script);
-        File.SetUnixFileMode(path, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+        if (!OperatingSystem.IsWindows())
+        {
+            File.SetUnixFileMode(path, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+        }
+
         return path;
     }
 }

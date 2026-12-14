@@ -146,7 +146,7 @@ public sealed class Sandbox : IAsyncDisposable
 
     public string Write(string relative, byte[] content)
     {
-        var path = Path.Combine(Files, relative);
+        var path = Path.GetFullPath(Path.Combine(Files, relative));
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         File.WriteAllBytes(path, content);
         return path;

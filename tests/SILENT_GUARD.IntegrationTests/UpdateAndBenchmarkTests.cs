@@ -100,13 +100,17 @@ public class UpdateIntegrationTests
     public async Task Freshclam_unreachable_mirror_is_reported_offline_and_database_untouched()
     {
         await using var sb = new Sandbox();
-        var before = Directory.GetFiles(sb.Paths.ClamAvDatabaseDirectory).Select(Path.GetFileName).Order().ToArray();
+        // freshclam keeps its own state file (freshclam.dat) next to the databases; only signature files matter here.
+        string[] Signatures() => Directory.GetFiles(sb.Paths.ClamAvDatabaseDirectory)
+            .Where(f => !Path.GetFileName(f).Equals("freshclam.dat", StringComparison.OrdinalIgnoreCase))
+            .Select(f => Path.GetFileName(f) + ":" + Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(f)))).Order().ToArray();
+        var before = Signatures();
         var updater = new ClamAvUpdater(TestEngines.Freshclam, sb.Paths.ClamAvDatabaseDirectory, sb.Paths.ClamAvConfigDirectory,
             sb.Runner, mirror: "127.0.0.1");
         var result = await updater.UpdateAsync();
         Assert.False(result.Success, result.Message);
         Assert.Contains(result.Outcome, new[] { UpdateOutcome.Offline, UpdateOutcome.Failed });
-        var after = Directory.GetFiles(sb.Paths.ClamAvDatabaseDirectory).Select(Path.GetFileName).Order().ToArray();
+        var after = Signatures();
         Assert.Equal(before, after);
     }
 }
