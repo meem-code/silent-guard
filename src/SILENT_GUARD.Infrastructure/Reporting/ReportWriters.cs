@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Eng. Abdullah (meem-code). All rights reserved.
+// SILENT GUARD Antivirus — proprietary software. See LICENSE. https://www.facebook.com/meem.code/
+
 using System.Globalization;
 using System.Text;
 using QuestPDF.Fluent;
@@ -256,12 +259,17 @@ public static class PdfReportWriter
                 }
             });
 
-            page.Footer().AlignCenter().Text(x =>
+            page.Footer().Column(f =>
             {
-                x.Span("صفحة ");
-                x.CurrentPageNumber();
-                x.Span(" من ");
-                x.TotalPages();
+                f.Item().AlignCenter().Text(x =>
+                {
+                    x.Span("صفحة ");
+                    x.CurrentPageNumber();
+                    x.Span(" من ");
+                    x.TotalPages();
+                });
+                f.Item().AlignCenter().Text("SILENT GUARD © 2026 Eng. Abdullah — facebook.com/meem.code")
+                    .FontSize(7).FontColor(Colors.Grey.Darken1).DirectionFromLeftToRight();
             });
         })).GeneratePdf(path);
     }

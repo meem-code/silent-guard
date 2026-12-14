@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Eng. Abdullah (meem-code). All rights reserved.
 /*
   SILENT GUARD – bundled rule set: ransomware note indicators.
   These rules flag small text/HTML files that read like ransom notes. Result is "Suspicious" (review),

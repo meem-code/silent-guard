@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Eng. Abdullah (meem-code). All rights reserved.
 <#
 .SYNOPSIS
     Creates a signed YARA rules package (manifest.json + manifest.json.sig + rules-<version>.zip).

@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Eng. Abdullah (meem-code). All rights reserved.
+// SILENT GUARD Antivirus — proprietary software. See LICENSE. https://www.facebook.com/meem.code/
+
 namespace SilentGuard.Core.Models;
 
 /// <summary>Result produced by a single detection engine for a single file.</summary>

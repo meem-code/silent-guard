@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Eng. Abdullah (meem-code). All rights reserved.
 /*
   SILENT GUARD – bundled rule set: script-based droppers and download cradles.
   Requires at least two independent indicators to limit false positives.

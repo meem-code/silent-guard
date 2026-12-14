@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Eng. Abdullah (meem-code). All rights reserved.
 <#
 .SYNOPSIS
     End-to-end smoke test of the real installer on Windows: silent install → launch → verify startup,

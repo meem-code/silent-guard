@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Eng. Abdullah (meem-code). All rights reserved.
 <#
 .SYNOPSIS
     Publishes the desktop application for Windows x64.

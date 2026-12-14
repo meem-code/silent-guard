@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Eng. Abdullah (meem-code). All rights reserved.
+// SILENT GUARD Antivirus — proprietary software. See LICENSE. https://www.facebook.com/meem.code/
+
 namespace SilentGuard.Scanner.Services;
 
 /// <summary>Pause/resume handle for a running scan. Cancellation is done through the CancellationToken.</summary>

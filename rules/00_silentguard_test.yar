@@ -1,6 +1,6 @@
 /*
   SILENT GUARD – bundled rule set: test signatures.
-  Author: SILENT GUARD project. License: MIT.
+  Copyright (c) 2026 Eng. Abdullah (meem-code). All rights reserved.
   The EICAR string is written as hex so this rule file itself is not flagged by other AV products.
 */
 

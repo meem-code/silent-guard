@@ -1,5 +1,7 @@
 # SILENT GUARD Antivirus
 
+**© 2026 Eng. Abdullah (meem-code) — جميع الحقوق محفوظة · [facebook.com/meem.code](https://www.facebook.com/meem.code/)**
+
 <p align="center"><img src="src/SILENT_GUARD.Desktop/Assets/silentguard.png" width="120" alt="SILENT GUARD"></p>
 
 برنامج مكافحة فيروسات لنظام **Windows 10 / Windows 11 (x64)** مبني بـ **C# و.NET 10 وWPF**، بواجهة عربية كاملة (RTL)، ويعتمد على محركات فحص حقيقية:
@@ -62,7 +64,7 @@ SILENT_GUARD/
 │   ├── SILENT_GUARD.Updates         freshclam + حزم قواعد YARA الموقّعة مع الاسترداد
 │   └── SILENT_GUARD.Desktop         تطبيق WPF (MVVM)، أيقونة شريط المهام، الإشعارات
 ├── tests/  UnitTests · IntegrationTests · SecurityTests
-├── rules/  قواعد YARA المضمّنة (مكتوبة لهذا المشروع، مرخّصة MIT)
+├── rules/  قواعد YARA المضمّنة (مكتوبة لهذا المشروع — جميع الحقوق محفوظة)
 ├── engines/ مكان ملفات ClamAV وYARA-X (يملؤه package.ps1)
 ├── installer/ سكربت Inno Setup، الأيقونة، معلومات الإصدار
 ├── scripts/ build · test · publish · package · sign-rules
@@ -76,6 +78,10 @@ SILENT_GUARD/
 - **لا تُرفع ملفات المستخدم إلى الإنترنت.** مشاركة البصمات السحابية معطّلة افتراضياً (ولا توجد خدمة سحابية مدمجة حالياً).
 - مع قواعد ClamAV الرسمية الكاملة، تحميل `clamscan` للقواعد يستغرق ثوانٍ في كل دفعة؛ «المحرك المقيم» (clamd) أسرع بكثير لكنه يستهلك نحو 1 GB من الذاكرة. لذلك هو معطّل افتراضياً حفاظاً على الخفة.
 
-## التراخيص
+## الحقوق والترخيص
 
-كود SILENT GUARD: MIT. ClamAV (GPL-2.0) وYARA-X (BSD-3) يُستدعيان كعمليات منفصلة دون تعديل. QuestPDF مستخدم بترخيص Community — راجع [`LICENSE`](LICENSE) قبل التوزيع التجاري.
+**© 2026 م. عبدالله — Eng. Abdullah (meem-code). جميع الحقوق محفوظة.**
+صفحتنا: <https://www.facebook.com/meem.code/>
+
+هذا برنامج مملوك: يُمنع نسخ الكود أو تعديله أو نشره أو توزيعه أو بيعه دون إذن كتابي — انظر [`LICENSE`](LICENSE).
+المكونات الخارجية (ClamAV بترخيص GPL-2.0، YARA-X بترخيص BSD-3، QuestPDF بترخيص Community) تبقى خاضعة لتراخيصها، وتُستدعى المحركات كبرامج منفصلة دون تعديل.

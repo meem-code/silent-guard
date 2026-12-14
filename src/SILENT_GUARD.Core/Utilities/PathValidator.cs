@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Eng. Abdullah (meem-code). All rights reserved.
+// SILENT GUARD Antivirus — proprietary software. See LICENSE. https://www.facebook.com/meem.code/
+
 namespace SilentGuard.Core.Utilities;
 
 /// <summary>Path validation helpers that defend against traversal, device paths and malformed input.</summary>

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Eng. Abdullah (meem-code). All rights reserved.
 <#
 .SYNOPSIS
     Fetches and verifies the third-party engines, publishes the app and builds the Inno Setup installer.

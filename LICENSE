@@ -1,32 +1,59 @@
-MIT License
+SILENT GUARD Antivirus
+Copyright (c) 2026 Eng. Abdullah (meem-code). All rights reserved.
+https://www.facebook.com/meem.code/
 
-Copyright (c) 2026 SILENT GUARD
+جميع الحقوق محفوظة © 2026 م. عبدالله (meem-code).
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+===============================================================================
+PROPRIETARY SOFTWARE LICENSE / ترخيص برنامج مملوك
+===============================================================================
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+This software, including its source code, object code, user interface, graphics,
+logo, documentation, detection rules authored for this project, and all related
+materials (the "Software"), is the exclusive property of Eng. Abdullah (meem-code)
+(the "Owner") and is protected by copyright law and international treaties.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+1. NO LICENSE TO SOURCE CODE. No right is granted to copy, modify, adapt,
+   translate, merge, publish, distribute, sublicense, sell, rent, lease, or create
+   derivative works of the Software or any part of it, in source or binary form,
+   without the prior written permission of the Owner.
+
+2. USE OF RELEASED BINARIES. Persons who obtain an official installer of the
+   Software directly from the Owner or from a channel authorised by the Owner may
+   install and use it on their own devices for its intended purpose. This
+   permission does not include the right to redistribute the installer.
+
+3. RESTRICTIONS. You may not reverse engineer, decompile or disassemble the
+   Software except to the extent expressly permitted by applicable law; remove or
+   alter any copyright, trademark or attribution notice; or use the name
+   "SILENT GUARD", its logo, or the Owner's name to endorse or promote any product
+   without written permission.
+
+4. NO WARRANTY. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO MERCHANTABILITY, FITNESS FOR A
+   PARTICULAR PURPOSE AND NON-INFRINGEMENT. NO SECURITY PRODUCT CAN DETECT ALL
+   THREATS. IN NO EVENT SHALL THE OWNER BE LIABLE FOR ANY CLAIM, DAMAGES, DATA LOSS
+   OR OTHER LIABILITY ARISING FROM OR IN CONNECTION WITH THE SOFTWARE.
+
+5. Permission requests: https://www.facebook.com/meem.code/
 
 -------------------------------------------------------------------------------
-Third-party components (not covered by the MIT license above):
+ملخص بالعربية (النص الإنجليزي أعلاه هو المرجع):
+- البرنامج وكوده المصدري وواجهته وشعاره وتوثيقه وقواعد الكشف المكتوبة له ملك حصري لـ م. عبدالله (meem-code).
+- يُمنع النسخ أو التعديل أو النشر أو التوزيع أو البيع أو إنشاء أعمال مشتقة دون إذن كتابي مسبق.
+- يحق لمن يحصل على المُثبّت الرسمي من المالك أو من قناة معتمدة تثبيته واستخدامه على أجهزته فقط، دون إعادة توزيعه.
+- يُمنع إزالة أو تعديل إشعارات الحقوق، أو استخدام اسم SILENT GUARD أو شعاره دون إذن.
+- البرنامج مقدم «كما هو» دون أي ضمان؛ لا يوجد برنامج حماية يكتشف كل التهديدات.
 
-- ClamAV (GPL-2.0) is invoked as a separate external process (clamscan,
-  freshclam, clamd) and is distributed unmodified alongside the application.
-- YARA-X (BSD-3-Clause) CLI "yr" is invoked as a separate external process.
-- QuestPDF is used under its Community license (free for organizations with
-  annual gross revenue below USD 1M). Review https://www.questpdf.com/license/
-  before commercial distribution.
-- Microsoft.Data.Sqlite, CommunityToolkit.Mvvm, TraceEvent: MIT.
+===============================================================================
+THIRD-PARTY COMPONENTS (not owned by the Owner; their own licenses apply)
+===============================================================================
+
+- ClamAV (GPL-2.0), Cisco Systems / Talos — invoked as separate, unmodified
+  external programs (clamscan, freshclam, clamd). Source: https://github.com/Cisco-Talos/clamav
+- YARA-X (BSD-3-Clause), VirusTotal — "yr" CLI invoked as a separate program.
+  Source: https://github.com/VirusTotal/yara-x
+- QuestPDF — Community license (free for organisations with annual gross revenue
+  below USD 1M). Review https://www.questpdf.com/license/ before commercial use.
+- .NET, WPF, Microsoft.Data.Sqlite, Microsoft.Extensions.*, TraceEvent (MIT),
+  CommunityToolkit.Mvvm (MIT).

@@ -4,7 +4,8 @@
 
 #define AppName "SILENT GUARD"
 #define AppVersion "0.9.0"
-#define AppPublisher "SILENT GUARD"
+#define AppPublisher "Eng. Abdullah (meem-code)"
+#define AppURL "https://www.facebook.com/meem.code/"
 #define AppExe "SilentGuard.exe"
 #define PublishDir "..\artifacts\publish\win-x64"
 
@@ -14,6 +15,10 @@ AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
 AppPublisher={#AppPublisher}
+AppPublisherURL={#AppURL}
+AppSupportURL={#AppURL}
+AppUpdatesURL={#AppURL}
+AppCopyright=Copyright (C) 2026 Eng. Abdullah (meem-code). All rights reserved.
 DefaultDirName={autopf}\SILENT GUARD
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
@@ -33,7 +38,7 @@ VersionInfoVersion={#AppVersion}.0
 VersionInfoCompany={#AppPublisher}
 VersionInfoDescription={#AppName} Antivirus Setup
 VersionInfoProductName={#AppName} Antivirus
-LicenseFile=..\LICENSE
+LicenseFile=LICENSE.txt
 ; Code-sign the installer and the app when a certificate is available:
 ; SignTool=signtool sign /fd sha256 /tr http://timestamp.digicert.com /td sha256 /a $f
 
