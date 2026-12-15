@@ -13,6 +13,13 @@ public sealed class AppSettings
     /// <summary>Confirmed threats (never "Suspicious") found by real-time protection are moved to quarantine automatically.</summary>
     public bool AutoQuarantineThreats { get; set; } = true;
     public bool EtwEnabled { get; set; } = true;
+
+    /// <summary>
+    /// Also collect per-process file I/O through ETW (attributes ransomware-like activity to a PID).
+    /// Off by default: on busy systems the kernel file event stream costs noticeable CPU.
+    /// Without it, file behaviour is still analysed from FileSystemWatcher events.
+    /// </summary>
+    public bool EtwFileActivityEnabled { get; set; }
     public ResourceLevel ResourceLevel { get; set; } = ResourceLevel.Balanced;
 
     /// <summary>Pause background scanning when total system CPU exceeds this percentage.</summary>

@@ -114,6 +114,7 @@
     <sys:String x:Key="Settings.RealTime">تشغيل الحماية الفورية</sys:String>
     <sys:String x:Key="Settings.Behavior">تشغيل مراقبة السلوك</sys:String>
     <sys:String x:Key="Settings.Etw">استخدام ETW (يتطلب صلاحيات المسؤول)</sys:String>
+    <sys:String x:Key="Settings.EtwFiles">مراقبة الملفات لكل عملية عبر ETW (أدق، لكنها قد تزيد استهلاك المعالج)</sys:String>
     <sys:String x:Key="Settings.MonitoredFolders">مجلدات المراقبة (فارغ = مجلدات المستخدم الافتراضية)</sys:String>
     <sys:String x:Key="Settings.Updates">التحديث</sys:String>
     <sys:String x:Key="Settings.AutoUpdate">تحديث تلقائي</sys:String>

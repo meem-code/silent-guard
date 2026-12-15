@@ -54,6 +54,7 @@
                         <CheckBox Content="عزل التهديدات المؤكدة تلقائياً (لا يشمل المشبوه)" IsChecked="{Binding Model.AutoQuarantineThreats}" />
                         <CheckBox Content="{DynamicResource Settings.Behavior}" IsChecked="{Binding Model.BehaviorMonitoringEnabled}" />
                         <CheckBox Content="{DynamicResource Settings.Etw}" IsChecked="{Binding Model.EtwEnabled}" />
+                        <CheckBox Content="{DynamicResource Settings.EtwFiles}" IsChecked="{Binding Model.EtwFileActivityEnabled}" Margin="20,2,0,6" />
                         <DockPanel Margin="0,6,0,0">
                             <Button DockPanel.Dock="Right" Content="{DynamicResource Common.Browse}" Command="{Binding AddMonitoredFolderCommand}" Style="{StaticResource SecondaryButton}" Padding="8,2" />
                             <TextBlock Text="{DynamicResource Settings.MonitoredFolders}" Style="{StaticResource MutedText}" VerticalAlignment="Center" />

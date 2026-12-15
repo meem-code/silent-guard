@@ -37,8 +37,11 @@ public sealed class EtwBehaviorMonitor : IDisposable
     private TraceEventSession? _session;
     private Thread? _thread;
 
-    public EtwBehaviorMonitor(BehaviorAnalyzer analyzer, ILogger<EtwBehaviorMonitor>? log = null)
+    private readonly bool _includeFileActivity;
+
+    public EtwBehaviorMonitor(BehaviorAnalyzer analyzer, ILogger<EtwBehaviorMonitor>? log = null, bool includeFileActivity = false)
     {
+        _includeFileActivity = includeFileActivity;
         _analyzer = analyzer;
         _log = (ILogger?)log ?? NullLogger.Instance;
     }
@@ -46,6 +49,8 @@ public sealed class EtwBehaviorMonitor : IDisposable
     public EtwState State { get; private set; } = EtwState.NotStarted;
     public string? StateMessage { get; private set; }
     public long EventsProcessed { get; private set; }
+
+    public bool IncludesFileActivity => _includeFileActivity;
 
     public EtwState Start()
     {
@@ -68,18 +73,25 @@ public sealed class EtwBehaviorMonitor : IDisposable
             }
 
             _session = new TraceEventSession(SessionName) { StopOnDispose = true };
-            _session.EnableKernelProvider(
-                KernelTraceEventParser.Keywords.Process |
-                KernelTraceEventParser.Keywords.FileIOInit |
-                KernelTraceEventParser.Keywords.FileIO);
+            // Process events are cheap. Kernel file I/O is a firehose on busy machines, so it is opt-in.
+            var keywords = KernelTraceEventParser.Keywords.Process;
+            if (_includeFileActivity)
+            {
+                keywords |= KernelTraceEventParser.Keywords.FileIOInit | KernelTraceEventParser.Keywords.FileIO;
+            }
+
+            _session.EnableKernelProvider(keywords);
 
             var kernel = _session.Source.Kernel;
             kernel.ProcessStart += OnProcessStart;
             kernel.ProcessStop += d => { lock (_processNames) { _processNames.Remove(d.ProcessID); } };
-            kernel.FileIOWrite += d => OnFile(FileActivityKind.Changed, d.FileName, null, d.ProcessID);
-            kernel.FileIOCreate += d => OnFile(FileActivityKind.Created, d.FileName, null, d.ProcessID);
-            kernel.FileIORename += d => OnFile(FileActivityKind.Renamed, d.FileName, null, d.ProcessID);
-            kernel.FileIODelete += d => OnFile(FileActivityKind.Deleted, d.FileName, null, d.ProcessID);
+            if (_includeFileActivity)
+            {
+                kernel.FileIOWrite += d => OnFile(FileActivityKind.Changed, d.FileName, null, d.ProcessID);
+                kernel.FileIOCreate += d => OnFile(FileActivityKind.Created, d.FileName, null, d.ProcessID);
+                kernel.FileIORename += d => OnFile(FileActivityKind.Renamed, d.FileName, null, d.ProcessID);
+                kernel.FileIODelete += d => OnFile(FileActivityKind.Deleted, d.FileName, null, d.ProcessID);
+            }
 
             _thread = new Thread(() =>
             {
@@ -99,7 +111,9 @@ public sealed class EtwBehaviorMonitor : IDisposable
                 Priority = ThreadPriority.BelowNormal,
             };
             _thread.Start();
-            return SetState(EtwState.Running, "مراقبة السلوك عبر ETW تعمل.");
+            return SetState(EtwState.Running, _includeFileActivity
+                ? "مراقبة ETW تعمل (العمليات + الملفات)."
+                : "مراقبة ETW تعمل (العمليات).");
         }
         catch (Exception ex) when (ex is UnauthorizedAccessException or InvalidOperationException or System.Runtime.InteropServices.COMException or NotSupportedException)
         {

@@ -33,6 +33,7 @@ public sealed class ProtectionCoordinator : IAsyncDisposable
     private EtwBehaviorMonitor? _etw;
     private StartupEntriesMonitor? _startup;
     private AppSettings _settings = new();
+    private Timer? _statsTimer;
 
     public ProtectionCoordinator(ScanOrchestrator orchestrator, IQuarantineService quarantine, IThreatRepository threats,
         INotificationSink notify, AppPaths paths, ILoggerFactory loggers)
@@ -85,7 +86,7 @@ public sealed class ProtectionCoordinator : IAsyncDisposable
                 _analyzer.AlertRaised += OnAlert;
                 if (settings.EtwEnabled)
                 {
-                    _etw = new EtwBehaviorMonitor(_analyzer, _loggers.CreateLogger<EtwBehaviorMonitor>());
+                    _etw = new EtwBehaviorMonitor(_analyzer, _loggers.CreateLogger<EtwBehaviorMonitor>(), settings.EtwFileActivityEnabled);
                     _etw.Start();
                 }
 
@@ -110,6 +111,9 @@ public sealed class ProtectionCoordinator : IAsyncDisposable
 
                 _monitor.Start();
             }
+
+            // One cheap line per minute: makes idle-cost questions answerable from the log alone.
+            _statsTimer = new Timer(_ => LogStats(), null, TimeSpan.FromMinutes(1), TimeSpan.FromMinutes(1));
         }
         finally
         {
@@ -172,8 +176,23 @@ public sealed class ProtectionCoordinator : IAsyncDisposable
 
     private void Raise(ProtectionEvent e) => EventOccurred?.Invoke(this, e);
 
+    private void LogStats()
+    {
+        var rt = _monitor?.Stats;
+        _log.LogInformation(
+            "Stats: rt events={Events} coalesced={Coalesced} scanned={Scanned} queue={Queue} | etw={EtwState} events={EtwEvents} files={EtwFiles}",
+            rt?.EventsReceived ?? 0, rt?.EventsCoalesced ?? 0, rt?.FilesScanned ?? 0, rt?.QueueLength ?? 0,
+            _etw?.State.ToString() ?? "off", _etw?.EventsProcessed ?? 0, _etw?.IncludesFileActivity ?? false);
+    }
+
     private async Task StopAllAsync()
     {
+        if (_statsTimer is not null)
+        {
+            await _statsTimer.DisposeAsync().ConfigureAwait(false);
+            _statsTimer = null;
+        }
+
         if (_monitor is not null)
         {
             await _monitor.DisposeAsync().ConfigureAwait(false);

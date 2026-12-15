@@ -115,6 +115,7 @@
     <sys:String x:Key="Settings.RealTime">Run real-time protection</sys:String>
     <sys:String x:Key="Settings.Behavior">Run behaviour monitoring</sys:String>
     <sys:String x:Key="Settings.Etw">Use ETW (requires administrator)</sys:String>
+    <sys:String x:Key="Settings.EtwFiles">Per-process file monitoring via ETW (more precise, may increase CPU usage)</sys:String>
     <sys:String x:Key="Settings.MonitoredFolders">Monitored folders (empty = default user folders)</sys:String>
     <sys:String x:Key="Settings.Updates">Updates</sys:String>
     <sys:String x:Key="Settings.AutoUpdate">Automatic updates</sys:String>
