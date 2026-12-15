@@ -77,6 +77,25 @@ public partial class App : Application
             kind => Dispatcher.InvokeAsync(() => main.StartScheduledScanAsync(kind)).Task.Unwrap());
         _scheduler.Start();
         await main.InitializeAsync().ConfigureAwait(true);
+
+        var captureDir = ArgValue(e.Args, "--capture");
+        if (captureDir is not null)
+        {
+            try
+            {
+                await ScreenshotCapture.RunAsync(main, _window, captureDir, ArgValue(e.Args, "--capture-scan")).ConfigureAwait(true);
+            }
+            finally
+            {
+                await ExitAsync().ConfigureAwait(true);
+            }
+        }
+    }
+
+    private static string? ArgValue(string[] args, string name)
+    {
+        var i = Array.FindIndex(args, a => a.Equals(name, StringComparison.OrdinalIgnoreCase));
+        return i >= 0 && i + 1 < args.Length ? args[i + 1] : null;
     }
 
     private void ShowMain()

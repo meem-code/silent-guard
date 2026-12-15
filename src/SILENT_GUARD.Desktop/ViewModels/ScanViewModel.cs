@@ -85,6 +85,9 @@ public sealed partial class ScanViewModel : ObservableObject
         await RunAsync(ScanKind.Removable, drives.Select(d => d.RootDirectory.FullName).ToList(), int.MaxValue).ConfigureAwait(true);
     }
 
+    public Task ScanFolderAsync(string folder) =>
+        RunAsync(ScanKind.Folder, [PathValidator.NormalizeUserPath(folder)], int.MaxValue);
+
     public Task StartPredefinedAsync(ScanKind kind, bool scheduled = false) => kind switch
     {
         ScanKind.Full => RunAsync(scheduled ? ScanKind.Scheduled : ScanKind.Full, ScanTargets.FullScan(), int.MaxValue),

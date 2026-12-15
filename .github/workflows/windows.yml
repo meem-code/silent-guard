@@ -84,6 +84,16 @@ jobs:
       - name: Installer smoke test (silent install, launch, measure, uninstall)
         run: ./scripts/smoke-test.ps1 -Installer (Get-ChildItem installer/Output/*.exe | Select-Object -First 1).FullName -OutDir smoke
 
+      - name: Product screenshots (real update, scan and quarantine)
+        run: ./scripts/capture-screenshots.ps1 -Installer (Get-ChildItem installer/Output/*.exe | Select-Object -First 1).FullName -OutDir screenshots
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots/**
+
       - name: Upload installer
         if: success()
         uses: actions/upload-artifact@v4
