@@ -82,16 +82,26 @@ if (-not $app.HasExited) {
     Start-Sleep -Seconds 10
     $app.Refresh()
     Check 'app.close.to.tray.keeps.running' (-not $app.HasExited)
-    $cpuPct = Measure-Cpu $app $IdleSeconds
+    # Measure in slices so a one-off burst (e.g. the first scheduled update) is visible, not averaged away.
+    $slices = @()
+    $slice = [math]::Max(10, [int]($IdleSeconds / 6))
+    for ($i = 0; $i -lt [math]::Ceiling($IdleSeconds / $slice); $i++) {
+        $slices += [math]::Round((Measure-Cpu $app $slice), 3)
+    }
+    $cpuPct = ($slices | Measure-Object -Average).Average
+    $sortedSlices = $slices | Sort-Object
+    $medianPct = $sortedSlices[[int][math]::Floor($sortedSlices.Count / 2)]
     $wsMb = [math]::Round($app.WorkingSet64 / 1MB, 1)
     $privMb = [math]::Round($app.PrivateMemorySize64 / 1MB, 1)
     $report.idle = [ordered]@{
         seconds = $IdleSeconds; state = 'tray (window closed, real-time protection on)'
-        cpuPercent = [math]::Round($cpuPct, 3); workingSetMb = $wsMb; privateMb = $privMb
+        cpuPercent = [math]::Round($cpuPct, 3); cpuMedianPercent = $medianPct; cpuSlicesPercent = $slices; workingSetMb = $wsMb; privateMb = $privMb
         dashboardVisibleCpuPercent = [math]::Round($visibleCpu, 3)
     }
     Check 'idle.cpu.below.1pct' ($cpuPct -lt 1) ("{0:0.000}% (dashboard open: {1:0.000}%)" -f $cpuPct, $visibleCpu)
     Check 'idle.workingset.target.50-100MB' ($wsMb -le 100) "$wsMb MB (private $privMb MB)"
+    $finalLog = Get-ChildItem (Join-Path $dataDir 'Logs') -Filter 'silentguard-*.log' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime | Select-Object -Last 1
+    if ($finalLog) { Copy-Item $finalLog.FullName (Join-Path $OutDir 'app-final.log') }
     Stop-Process -Id $app.Id -Force
 }
 

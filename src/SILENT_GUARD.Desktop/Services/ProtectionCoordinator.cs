@@ -120,6 +120,7 @@ public sealed class ProtectionCoordinator : IAsyncDisposable
 
     private async Task ScanBatchAsync(IReadOnlyList<string> files, CancellationToken ct)
     {
+        _log.LogInformation("Real-time scan batch: {Count} file(s), first: {First}", files.Count, files.Count > 0 ? files[0] : "-");
         var results = await _orchestrator.ScanFilesAsync(files, _settings, ScanKind.RealTime, ct).ConfigureAwait(false);
         foreach (var r in results)
         {

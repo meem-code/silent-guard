@@ -63,6 +63,7 @@ public sealed class ClamAvUpdater
         }
 
         var config = WriteConfig();
+        _log.LogInformation("ClamAV update started (freshclam)");
         ProcessResult run;
         try
         {
@@ -80,7 +81,9 @@ public sealed class ClamAvUpdater
             return new UpdateResult(Component, UpdateOutcome.Failed, "تعذّر تشغيل freshclam: " + ex.Message);
         }
 
-        return Interpret(run);
+        var result = Interpret(run);
+        _log.LogInformation("ClamAV update finished: {Outcome} {Message}", result.Outcome, result.Message);
+        return result;
     }
 
     internal static UpdateResult Interpret(ProcessResult run)
