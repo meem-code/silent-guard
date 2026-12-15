@@ -12,7 +12,13 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        IsVisibleChanged += (_, _) => ReportVisibility();
+        StateChanged += (_, _) => ReportVisibility();
+        DataContextChanged += (_, _) => ReportVisibility();
     }
+
+    private void ReportVisibility() =>
+        (DataContext as ViewModels.MainViewModel)?.SetWindowVisible(IsVisible && WindowState != WindowState.Minimized);
 
     private const string OwnerPage = "https://www.facebook.com/meem.code/";
 

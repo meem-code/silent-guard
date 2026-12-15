@@ -27,7 +27,19 @@ public sealed partial class ProtectionViewModel : ObservableObject, IRefreshable
         host.Protection.StateChanged += (_, _) => Ui.Post(() => _ = RefreshAsync());
         _timer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(2) };
         _timer.Tick += (_, _) => UpdateStats();
-        _timer.Start();
+    }
+
+    public void SetActive(bool active)
+    {
+        if (active)
+        {
+            _timer.Start();
+            UpdateStats();
+        }
+        else
+        {
+            _timer.Stop();
+        }
     }
 
     public ObservableCollection<ProtectionEvent> Events { get; } = [];

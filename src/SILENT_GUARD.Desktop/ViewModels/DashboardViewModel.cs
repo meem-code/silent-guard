@@ -30,10 +30,8 @@ public sealed partial class DashboardViewModel : ObservableObject, IRefreshable
         _main = main;
         _fastTimer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(2) };
         _fastTimer.Tick += (_, _) => SampleResources();
-        _fastTimer.Start();
         _slowTimer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(60) };
         _slowTimer.Tick += async (_, _) => await RefreshAsync().ConfigureAwait(true);
-        _slowTimer.Start();
         host.Protection.StateChanged += (_, _) => Ui.Post(() => _ = RefreshAsync());
         host.Updates.UpdatesCompleted += (_, _) => Ui.Post(() => _ = RefreshAsync());
     }
@@ -54,6 +52,25 @@ public sealed partial class DashboardViewModel : ObservableObject, IRefreshable
     [ObservableProperty] private IReadOnlyList<double> _ramSeries = [];
     [ObservableProperty] private string _cpuText = "-";
     [ObservableProperty] private string _ramText = "-";
+
+    /// <summary>UI timers run only while the dashboard is on screen; nothing ticks while the app sits in the tray.</summary>
+    public void SetActive(bool active)
+    {
+        if (active)
+        {
+            if (!_fastTimer.IsEnabled)
+            {
+                _fastTimer.Start();
+                _slowTimer.Start();
+                SampleResources();
+            }
+        }
+        else
+        {
+            _fastTimer.Stop();
+            _slowTimer.Stop();
+        }
+    }
 
     public async Task RefreshAsync()
     {

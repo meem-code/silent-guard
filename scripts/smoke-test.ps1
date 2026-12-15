@@ -67,16 +67,30 @@ try {
 catch { Check 'app.screenshot' $false $_.Exception.Message }
 
 # 4) Idle footprint (SilentGuard.exe only)
+function Measure-Cpu([System.Diagnostics.Process]$proc, [int]$seconds) {
+    $proc.Refresh(); $c0 = $proc.TotalProcessorTime; $t0 = Get-Date
+    Start-Sleep -Seconds $seconds
+    $proc.Refresh()
+    return ($proc.TotalProcessorTime - $c0).TotalMilliseconds / (((Get-Date) - $t0).TotalMilliseconds * [Environment]::ProcessorCount) * 100
+}
 if (-not $app.HasExited) {
+    # 4a) Window open on the dashboard (live charts) — informational.
+    $visibleCpu = Measure-Cpu $app 20
+
+    # 4b) Normal idle state: window closed to the notification area, protection still running.
+    $null = $app.CloseMainWindow()
     Start-Sleep -Seconds 10
-    $app.Refresh(); $cpu0 = $app.TotalProcessorTime; $t0 = Get-Date
-    Start-Sleep -Seconds $IdleSeconds
     $app.Refresh()
-    $cpuPct = ($app.TotalProcessorTime - $cpu0).TotalMilliseconds / (((Get-Date) - $t0).TotalMilliseconds * [Environment]::ProcessorCount) * 100
+    Check 'app.close.to.tray.keeps.running' (-not $app.HasExited)
+    $cpuPct = Measure-Cpu $app $IdleSeconds
     $wsMb = [math]::Round($app.WorkingSet64 / 1MB, 1)
     $privMb = [math]::Round($app.PrivateMemorySize64 / 1MB, 1)
-    $report.idle = [ordered]@{ seconds = $IdleSeconds; cpuPercent = [math]::Round($cpuPct, 3); workingSetMb = $wsMb; privateMb = $privMb }
-    Check 'idle.cpu.below.1pct' ($cpuPct -lt 1) ("{0:0.000}%" -f $cpuPct)
+    $report.idle = [ordered]@{
+        seconds = $IdleSeconds; state = 'tray (window closed, real-time protection on)'
+        cpuPercent = [math]::Round($cpuPct, 3); workingSetMb = $wsMb; privateMb = $privMb
+        dashboardVisibleCpuPercent = [math]::Round($visibleCpu, 3)
+    }
+    Check 'idle.cpu.below.1pct' ($cpuPct -lt 1) ("{0:0.000}% (dashboard open: {1:0.000}%)" -f $cpuPct, $visibleCpu)
     Check 'idle.workingset.target.50-100MB' ($wsMb -le 100) "$wsMb MB (private $privMb MB)"
     Stop-Process -Id $app.Id -Force
 }

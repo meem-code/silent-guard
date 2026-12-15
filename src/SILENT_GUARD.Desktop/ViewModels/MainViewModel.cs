@@ -77,8 +77,24 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty]
     private NavItem? _selected;
 
+    private bool _windowVisible;
+
+    /// <summary>Called by the window when it is shown, hidden to the tray, minimised or restored.</summary>
+    public void SetWindowVisible(bool visible)
+    {
+        _windowVisible = visible;
+        UpdateActivity();
+    }
+
+    private void UpdateActivity()
+    {
+        Dashboard.SetActive(_windowVisible && ReferenceEquals(Selected?.ViewModel, Dashboard));
+        Protection.SetActive(_windowVisible && ReferenceEquals(Selected?.ViewModel, Protection));
+    }
+
     partial void OnSelectedChanged(NavItem? value)
     {
+        UpdateActivity();
         if (value?.ViewModel is IRefreshable r)
         {
             _ = r.RefreshAsync();
