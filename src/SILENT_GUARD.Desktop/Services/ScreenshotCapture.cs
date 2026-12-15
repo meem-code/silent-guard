@@ -88,9 +88,14 @@ public static class ScreenshotCapture
             return;
         }
 
+        // Lay the page out at a fixed 1280x800 regardless of the machine's screen size, then restore.
+        var w = 1280.0;
+        var h = 800.0;
+        content.Measure(new Size(w, h));
+        content.Arrange(new Rect(0, 0, w, h));
+        content.UpdateLayout();
+        await Task.Delay(500).ConfigureAwait(true);
         var dpi = VisualTreeHelper.GetDpi(window);
-        var w = content.ActualWidth;
-        var h = content.ActualHeight;
         var visual = new DrawingVisual();
         using (var dc = visual.RenderOpen())
         {
@@ -112,5 +117,7 @@ public static class ScreenshotCapture
         encoder.Frames.Add(BitmapFrame.Create(bmp));
         await using var fs = File.Create(path);
         encoder.Save(fs);
+        content.InvalidateMeasure();
+        window.UpdateLayout();
     }
 }

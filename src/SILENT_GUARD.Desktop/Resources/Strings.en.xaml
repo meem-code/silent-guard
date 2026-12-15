@@ -66,6 +66,12 @@
     <sys:String x:Key="Col.Component">Component</sys:String>
     <sys:String x:Key="Col.Version">Version</sys:String>
     <sys:String x:Key="Col.Message">Message</sys:String>
+    <sys:String x:Key="Col.Action">Action</sys:String>
+    <sys:String x:Key="Col.Process">Process</sys:String>
+    <sys:String x:Key="Col.Score">Score</sys:String>
+    <sys:String x:Key="Col.Unknown">Unknown</sys:String>
+    <sys:String x:Key="Col.Errors">Errors</sys:String>
+    <sys:String x:Key="Col.Ok">OK</sys:String>
     <sys:String x:Key="Col.Indicators">Indicators</sys:String>
 
     <sys:String x:Key="Protection.Enabled">Enable real-time protection</sys:String>

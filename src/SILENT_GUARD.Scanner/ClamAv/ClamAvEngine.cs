@@ -170,12 +170,21 @@ public sealed class ClamAvEngine : IScanEngine
                 {
                     if (ClamAvOutputParser.TryMatchLine(line, submitted, out var path, out var r))
                     {
+                        bool first;
                         lock (results)
                         {
-                            results[path] = r;
+                            first = !results.TryGetValue(path, out var previous);
+                            // A file can produce several lines; keep the most severe verdict and report progress once.
+                            if (first || r.Verdict > previous!.Verdict)
+                            {
+                                results[path] = r;
+                            }
                         }
 
-                        onFileCompleted?.Invoke(path);
+                        if (first)
+                        {
+                            onFileCompleted?.Invoke(path);
+                        }
                     }
                 },
             }, ct).ConfigureAwait(false);

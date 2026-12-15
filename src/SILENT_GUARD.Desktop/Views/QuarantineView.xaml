@@ -18,10 +18,10 @@
         <DataGrid ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" SelectionMode="Single" Margin="6">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="{StaticResource Col.Date}" Binding="{Binding QuarantinedAt, Converter={StaticResource LocalTime}}" Width="150" />
-                <DataGridTextColumn Header="{StaticResource Col.Threat}" Binding="{Binding ThreatName}" Width="200" />
-                <DataGridTextColumn Header="{StaticResource Col.Path}" Binding="{Binding OriginalPath}" Width="*" />
+                <DataGridTextColumn Header="{StaticResource Col.Threat}" Binding="{Binding ThreatName}" Width="200" ElementStyle="{StaticResource LtrCell}" />
+                <DataGridTextColumn Header="{StaticResource Col.Path}" Binding="{Binding OriginalPath}" Width="*" ElementStyle="{StaticResource LtrCell}" />
                 <DataGridTextColumn Header="{StaticResource Col.Size}" Binding="{Binding SizeBytes, Converter={StaticResource Bytes}}" Width="90" />
-                <DataGridTextColumn Header="SHA-256" Binding="{Binding Sha256}" Width="220" />
+                <DataGridTextColumn Header="SHA-256" Binding="{Binding Sha256}" Width="220" ElementStyle="{StaticResource LtrCell}" />
             </DataGrid.Columns>
         </DataGrid>
     </DockPanel>

@@ -46,7 +46,7 @@
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
                     <DataGridTextColumn Header="{StaticResource Col.Message}" Binding="{Binding Message}" Width="280" />
-                    <DataGridTextColumn Header="{StaticResource Col.Path}" Binding="{Binding Path}" Width="*" />
+                    <DataGridTextColumn Header="{StaticResource Col.Path}" Binding="{Binding Path}" Width="*" ElementStyle="{StaticResource LtrCell}" />
                 </DataGrid.Columns>
             </DataGrid>
             <TextBlock Grid.Row="2" Text="{DynamicResource Protection.Alerts}" Style="{StaticResource SectionText}" Margin="6,8,6,4" />
@@ -59,8 +59,8 @@
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
                     <DataGridTextColumn Header="{StaticResource Col.Threat}" Binding="{Binding Title}" Width="200" />
-                    <DataGridTextColumn Header="Score" Binding="{Binding Score}" Width="60" />
-                    <DataGridTextColumn Header="PID" Binding="{Binding ProcessName}" Width="120" />
+                    <DataGridTextColumn Header="{StaticResource Col.Score}" Binding="{Binding Score}" Width="60" />
+                    <DataGridTextColumn Header="{StaticResource Col.Process}" Binding="{Binding ProcessName}" Width="120" />
                     <DataGridTextColumn Header="{StaticResource Col.Indicators}" Binding="{Binding Indicators, Converter={StaticResource Join}}" Width="*" />
                 </DataGrid.Columns>
             </DataGrid>

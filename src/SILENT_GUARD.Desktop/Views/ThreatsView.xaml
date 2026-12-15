@@ -20,12 +20,12 @@
                         <DataTemplate><TextBlock Text="{Binding Verdict, Converter={StaticResource EnumText}}" Foreground="{Binding Verdict, Converter={StaticResource VerdictBrush}}" VerticalAlignment="Center" /></DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTextColumn Header="{StaticResource Col.Threat}" Binding="{Binding ThreatName}" Width="200" />
+                <DataGridTextColumn Header="{StaticResource Col.Threat}" Binding="{Binding ThreatName}" Width="200" ElementStyle="{StaticResource LtrCell}" />
                 <DataGridTextColumn Header="{StaticResource Col.Severity}" Binding="{Binding Severity, Converter={StaticResource EnumText}}" Width="70" />
                 <DataGridTextColumn Header="{StaticResource Col.Engine}" Binding="{Binding Engine}" Width="80" />
                 <DataGridTextColumn Header="{StaticResource Col.Status}" Binding="{Binding Status, Converter={StaticResource EnumText}}" Width="100" />
-                <DataGridTextColumn Header="{StaticResource Col.Path}" Binding="{Binding FilePath}" Width="*" />
-                <DataGridTextColumn Header="SHA-256" Binding="{Binding Sha256}" Width="200" />
+                <DataGridTextColumn Header="{StaticResource Col.Path}" Binding="{Binding FilePath}" Width="*" ElementStyle="{StaticResource LtrCell}" />
+                <DataGridTextColumn Header="SHA-256" Binding="{Binding Sha256}" Width="200" ElementStyle="{StaticResource LtrCell}" />
             </DataGrid.Columns>
         </DataGrid>
     </DockPanel>

@@ -6,6 +6,7 @@
         Width="1180" Height="760" MinWidth="960" MinHeight="620"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource NavyBrush}"
+        Foreground="{StaticResource TextBrush}"
         FontFamily="{StaticResource AppFont}"
         Icon="pack://application:,,,/Assets/silentguard.ico"
         UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">

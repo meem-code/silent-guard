@@ -65,6 +65,12 @@
     <sys:String x:Key="Col.Component">المكوّن</sys:String>
     <sys:String x:Key="Col.Version">الإصدار</sys:String>
     <sys:String x:Key="Col.Message">الرسالة</sys:String>
+    <sys:String x:Key="Col.Action">الإجراء</sys:String>
+    <sys:String x:Key="Col.Process">العملية</sys:String>
+    <sys:String x:Key="Col.Score">النقاط</sys:String>
+    <sys:String x:Key="Col.Unknown">غير محسوم</sys:String>
+    <sys:String x:Key="Col.Errors">أخطاء</sys:String>
+    <sys:String x:Key="Col.Ok">نجاح</sys:String>
     <sys:String x:Key="Col.Indicators">المؤشرات</sys:String>
 
     <sys:String x:Key="Protection.Enabled">تفعيل الحماية الفورية</sys:String>

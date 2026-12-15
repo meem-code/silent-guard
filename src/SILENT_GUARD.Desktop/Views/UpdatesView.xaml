@@ -23,7 +23,7 @@
             <DataGrid.Columns>
                 <DataGridTextColumn Header="{StaticResource Col.Date}" Binding="{Binding Timestamp, Converter={StaticResource LocalTime}}" Width="150" />
                 <DataGridTextColumn Header="{StaticResource Col.Component}" Binding="{Binding Component}" Width="90" />
-                <DataGridTextColumn Header="✓" Binding="{Binding Success}" Width="60" />
+                <DataGridTextColumn Header="{StaticResource Col.Ok}" Binding="{Binding Success, Converter={StaticResource BoolMark}}" Width="60" />
                 <DataGridTextColumn Header="{StaticResource Col.Version}" Binding="{Binding Version}" Width="120" />
                 <DataGridTextColumn Header="{StaticResource Col.Message}" Binding="{Binding Message}" Width="*" />
             </DataGrid.Columns>

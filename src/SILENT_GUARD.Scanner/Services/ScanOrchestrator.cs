@@ -169,7 +169,7 @@ public sealed class ScanOrchestrator
             Targets = request.Targets,
             StartedAt = started,
             FinishedAt = DateTimeOffset.UtcNow,
-            FilesScanned = stats.Processed,
+            FilesScanned = stats.Recorded,
             CleanCount = stats.Clean,
             ThreatCount = stats.Threats,
             SuspiciousCount = stats.Suspicious,
@@ -191,6 +191,7 @@ public sealed class ScanOrchestrator
         {
             foreach (var r in results)
             {
+                Interlocked.Increment(ref stats.Recorded);
                 switch (r.Verdict)
                 {
                     case ScanVerdict.Clean: Interlocked.Increment(ref stats.Clean); break;
@@ -503,6 +504,7 @@ public sealed class ScanOrchestrator
     {
         public long Discovered;
         public long Processed;
+        public long Recorded;
         public long Clean;
         public long Threats;
         public long Suspicious;

@@ -20,6 +20,7 @@
             <conv:BoolToVisibilityConverter x:Key="BoolToVis" />
             <conv:BoolToVisibilityConverter x:Key="InvBoolToVis" Invert="True" />
             <conv:JoinConverter x:Key="Join" />
+            <conv:BoolMarkConverter x:Key="BoolMark" />
 
             <DataTemplate DataType="{x:Type vm:DashboardViewModel}"><views:DashboardView /></DataTemplate>
             <DataTemplate DataType="{x:Type vm:ScanViewModel}"><views:ScanView /></DataTemplate>

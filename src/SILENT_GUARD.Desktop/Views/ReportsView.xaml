@@ -27,8 +27,8 @@
                 <DataGridTextColumn Header="{StaticResource Col.Files}" Binding="{Binding FilesScanned, StringFormat=N0}" Width="80" />
                 <DataGridTextColumn Header="{StaticResource Col.Threats}" Binding="{Binding ThreatCount}" Width="70" />
                 <DataGridTextColumn Header="{StaticResource Col.Suspicious}" Binding="{Binding SuspiciousCount}" Width="70" />
-                <DataGridTextColumn Header="?" Binding="{Binding UnknownCount}" Width="50" />
-                <DataGridTextColumn Header="!" Binding="{Binding ErrorCount}" Width="50" />
+                <DataGridTextColumn Header="{StaticResource Col.Unknown}" Binding="{Binding UnknownCount}" Width="80" />
+                <DataGridTextColumn Header="{StaticResource Col.Errors}" Binding="{Binding ErrorCount}" Width="60" />
                 <DataGridTextColumn Header="{StaticResource Col.Message}" Binding="{Binding Message}" Width="*" />
             </DataGrid.Columns>
         </DataGrid>
@@ -39,10 +39,10 @@
         <DataGrid Grid.Row="4" ItemsSource="{Binding Audit}" Margin="6">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="{StaticResource Col.Date}" Binding="{Binding Timestamp, Converter={StaticResource LocalTime}}" Width="150" />
-                <DataGridTextColumn Header="Action" Binding="{Binding Action}" Width="90" />
-                <DataGridTextColumn Header="✓" Binding="{Binding Success}" Width="50" />
-                <DataGridTextColumn Header="{StaticResource Col.Path}" Binding="{Binding Target}" Width="*" />
-                <DataGridTextColumn Header="{StaticResource Col.Details}" Binding="{Binding Details}" Width="*" />
+                <DataGridTextColumn Header="{StaticResource Col.Action}" Binding="{Binding Action}" Width="90" />
+                <DataGridTextColumn Header="{StaticResource Col.Ok}" Binding="{Binding Success, Converter={StaticResource BoolMark}}" Width="50" />
+                <DataGridTextColumn Header="{StaticResource Col.Path}" Binding="{Binding Target}" Width="*" ElementStyle="{StaticResource LtrCell}" />
+                <DataGridTextColumn Header="{StaticResource Col.Details}" Binding="{Binding Details}" Width="*" ElementStyle="{StaticResource LtrCell}" />
             </DataGrid.Columns>
         </DataGrid>
     </Grid>
