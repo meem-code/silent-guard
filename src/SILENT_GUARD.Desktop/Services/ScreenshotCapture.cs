@@ -95,6 +95,13 @@ public static class ScreenshotCapture
         using (var dc = visual.RenderOpen())
         {
             dc.DrawRectangle(window.Background, null, new Rect(0, 0, w, h)); // window background is not part of Content
+
+            // The window's right-to-left mirroring is not carried by a VisualBrush of its content: re-apply it.
+            if (window.FlowDirection == FlowDirection.RightToLeft)
+            {
+                dc.PushTransform(new ScaleTransform(-1, 1, w / 2, 0));
+            }
+
             dc.DrawRectangle(new VisualBrush(content), null, new Rect(0, 0, w, h));
         }
 
